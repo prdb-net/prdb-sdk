@@ -1298,6 +1298,150 @@ export function createOwnRatingReviewFromDiscriminatorValue(parseNode: ParseNode
 /**
  * Creates a new instance of the appropriate class based on discriminator value
  * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoBatchItem}
+ */
+// @ts-ignore
+export function createPacanidoBatchItemFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoBatchItem;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoBatchLookup}
+ */
+// @ts-ignore
+export function createPacanidoBatchLookupFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoBatchLookup;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoBatchResponse}
+ */
+// @ts-ignore
+export function createPacanidoBatchResponseFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoBatchResponse;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoCapabilities}
+ */
+// @ts-ignore
+export function createPacanidoCapabilitiesFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoCapabilities;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoCredit}
+ */
+// @ts-ignore
+export function createPacanidoCreditFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoCredit;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoDocument}
+ */
+// @ts-ignore
+export function createPacanidoDocumentFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoDocument;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoHashes}
+ */
+// @ts-ignore
+export function createPacanidoHashesFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoHashes;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoLookup}
+ */
+// @ts-ignore
+export function createPacanidoLookupFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoLookup;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoMatch}
+ */
+// @ts-ignore
+export function createPacanidoMatchFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoMatch;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoPerson}
+ */
+// @ts-ignore
+export function createPacanidoPersonFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoPerson;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoPreview}
+ */
+// @ts-ignore
+export function createPacanidoPreviewFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoPreview;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoResult}
+ */
+// @ts-ignore
+export function createPacanidoResultFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoResult;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoStudio}
+ */
+// @ts-ignore
+export function createPacanidoStudioFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoStudio;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoTag}
+ */
+// @ts-ignore
+export function createPacanidoTagFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoTag;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoVersion}
+ */
+// @ts-ignore
+export function createPacanidoVersionFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoVersion;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
+ * @returns {PacanidoVideo}
+ */
+// @ts-ignore
+export function createPacanidoVideoFromDiscriminatorValue(parseNode: ParseNode | undefined) : ((instance?: Parsable) => Record<string, (node: ParseNode) => void>) {
+    return deserializeIntoPacanidoVideo;
+}
+/**
+ * Creates a new instance of the appropriate class based on discriminator value
+ * @param parseNode The parse node to use to read the discriminator value and create the object
  * @returns {PlatformDto}
  */
 // @ts-ignore
@@ -3361,6 +3505,219 @@ export function deserializeIntoOwnRatingReview(ownRatingReview: Partial<OwnRatin
         "publishedAtUtc": n => { ownRatingReview.publishedAtUtc = n.getDateValue(); },
         "state": n => { ownRatingReview.state = n.getEnumValue<OwnReviewState>(OwnReviewStateObject); },
         "text": n => { ownRatingReview.text = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoBatchItem The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoBatchItem(pacanidoBatchItem: Partial<PacanidoBatchItem> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "hashes": n => { pacanidoBatchItem.hashes = n.getObjectValue<PacanidoHashes>(createPacanidoHashesFromDiscriminatorValue); },
+        "id": n => { pacanidoBatchItem.id = n.getNumberValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoBatchLookup The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoBatchLookup(pacanidoBatchLookup: Partial<PacanidoBatchLookup> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "items": n => { pacanidoBatchLookup.items = n.getCollectionOfObjectValues<PacanidoBatchItem>(createPacanidoBatchItemFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoBatchResponse The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoBatchResponse(pacanidoBatchResponse: Partial<PacanidoBatchResponse> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "results": n => { pacanidoBatchResponse.results = n.getCollectionOfObjectValues<PacanidoResult>(createPacanidoResultFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoCapabilities The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoCapabilities(pacanidoCapabilities: Partial<PacanidoCapabilities> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "apiVersion": n => { pacanidoCapabilities.apiVersion = n.getStringValue(); },
+        "authentication": n => { pacanidoCapabilities.authentication = n.getEnumValue<PacanidoCapabilities_authentication>(PacanidoCapabilities_authenticationObject); },
+        "capabilities": n => { pacanidoCapabilities.capabilities = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "hashAlgorithms": n => { pacanidoCapabilities.hashAlgorithms = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "maxBatchSize": n => { pacanidoCapabilities.maxBatchSize = n.getNumberValue(); },
+        "name": n => { pacanidoCapabilities.name = n.getStringValue(); },
+        "profiles": n => { pacanidoCapabilities.profiles = n.getCollectionOfPrimitiveValues<string>("string"); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoCredit The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoCredit(pacanidoCredit: Partial<PacanidoCredit> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "personId": n => { pacanidoCredit.personId = n.getStringValue(); },
+        "role": n => { pacanidoCredit.role = n.getEnumValue<PacanidoCredit_role>(PacanidoCredit_roleObject); },
+        "sortOrder": n => { pacanidoCredit.sortOrder = n.getNumberValue(); },
+        "videoId": n => { pacanidoCredit.videoId = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoDocument The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoDocument(pacanidoDocument: Partial<PacanidoDocument> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "associatedIds": n => { pacanidoDocument.associatedIds = n.getCollectionOfPrimitiveValues<string>("string"); },
+        "credits": n => { pacanidoDocument.credits = n.getCollectionOfObjectValues<PacanidoCredit>(createPacanidoCreditFromDiscriminatorValue); },
+        "people": n => { pacanidoDocument.people = n.getCollectionOfObjectValues<PacanidoPerson>(createPacanidoPersonFromDiscriminatorValue); },
+        "previewImages": n => { pacanidoDocument.previewImages = n.getCollectionOfObjectValues<PacanidoPreview>(createPacanidoPreviewFromDiscriminatorValue); },
+        "schemaVersion": n => { pacanidoDocument.schemaVersion = n.getEnumValue<PacanidoDocument_schemaVersion>(PacanidoDocument_schemaVersionObject); },
+        "studios": n => { pacanidoDocument.studios = n.getCollectionOfObjectValues<PacanidoStudio>(createPacanidoStudioFromDiscriminatorValue); },
+        "tags": n => { pacanidoDocument.tags = n.getCollectionOfObjectValues<PacanidoTag>(createPacanidoTagFromDiscriminatorValue); },
+        "versions": n => { pacanidoDocument.versions = n.getCollectionOfObjectValues<PacanidoVersion>(createPacanidoVersionFromDiscriminatorValue); },
+        "video": n => { pacanidoDocument.video = n.getObjectValue<PacanidoVideo>(createPacanidoVideoFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoHashes The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoHashes(pacanidoHashes: Partial<PacanidoHashes> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "oshash": n => { pacanidoHashes.oshash = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoLookup The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoLookup(pacanidoLookup: Partial<PacanidoLookup> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "hashes": n => { pacanidoLookup.hashes = n.getObjectValue<PacanidoHashes>(createPacanidoHashesFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoMatch The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoMatch(pacanidoMatch: Partial<PacanidoMatch> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "confidence": n => { pacanidoMatch.confidence = n.getEnumValue<PacanidoMatch_confidence>(PacanidoMatch_confidenceObject); },
+        "document": n => { pacanidoMatch.document = n.getObjectValue<PacanidoDocument>(createPacanidoDocumentFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoPerson The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoPerson(pacanidoPerson: Partial<PacanidoPerson> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "birthDate": n => { pacanidoPerson.birthDate = n.getDateOnlyValue(); },
+        "customSocialUrl1": n => { pacanidoPerson.customSocialUrl1 = n.getStringValue(); },
+        "customSocialUrl2": n => { pacanidoPerson.customSocialUrl2 = n.getStringValue(); },
+        "customSocialUrl3": n => { pacanidoPerson.customSocialUrl3 = n.getStringValue(); },
+        "description": n => { pacanidoPerson.description = n.getStringValue(); },
+        "id": n => { pacanidoPerson.id = n.getStringValue(); },
+        "name": n => { pacanidoPerson.name = n.getStringValue(); },
+        "portrait": n => { pacanidoPerson.portrait = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoPreview The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoPreview(pacanidoPreview: Partial<PacanidoPreview> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "id": n => { pacanidoPreview.id = n.getStringValue(); },
+        "path": n => { pacanidoPreview.path = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoResult The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoResult(pacanidoResult: Partial<PacanidoResult> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "id": n => { pacanidoResult.id = n.getNumberValue(); },
+        "match": n => { pacanidoResult.match = n.getObjectValue<PacanidoMatch>(createPacanidoMatchFromDiscriminatorValue); },
+        "status": n => { pacanidoResult.status = n.getEnumValue<PacanidoResult_status>(PacanidoResult_statusObject); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoStudio The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoStudio(pacanidoStudio: Partial<PacanidoStudio> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "id": n => { pacanidoStudio.id = n.getStringValue(); },
+        "name": n => { pacanidoStudio.name = n.getStringValue(); },
+        "websiteUrl": n => { pacanidoStudio.websiteUrl = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoTag The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoTag(pacanidoTag: Partial<PacanidoTag> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "id": n => { pacanidoTag.id = n.getStringValue(); },
+        "name": n => { pacanidoTag.name = n.getStringValue(); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoVersion The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoVersion(pacanidoVersion: Partial<PacanidoVersion> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "hashes": n => { pacanidoVersion.hashes = n.getObjectValue<PacanidoHashes>(createPacanidoHashesFromDiscriminatorValue); },
+    }
+}
+/**
+ * The deserialization information for the current model
+ * @param PacanidoVideo The instance to deserialize into.
+ * @returns {Record<string, (node: ParseNode) => void>}
+ */
+// @ts-ignore
+export function deserializeIntoPacanidoVideo(pacanidoVideo: Partial<PacanidoVideo> | undefined = {}) : Record<string, (node: ParseNode) => void> {
+    return {
+        "description": n => { pacanidoVideo.description = n.getStringValue(); },
+        "id": n => { pacanidoVideo.id = n.getStringValue(); },
+        "primaryPreviewImageId": n => { pacanidoVideo.primaryPreviewImageId = n.getStringValue(); },
+        "publishedOn": n => { pacanidoVideo.publishedOn = n.getDateOnlyValue(); },
+        "sourceUrl": n => { pacanidoVideo.sourceUrl = n.getStringValue(); },
+        "title": n => { pacanidoVideo.title = n.getStringValue(); },
     }
 }
 /**
@@ -6117,6 +6474,255 @@ export interface OwnRatingReview extends AdditionalDataHolder, Parsable {
     text?: string | null;
 }
 export type OwnReviewState = (typeof OwnReviewStateObject)[keyof typeof OwnReviewStateObject];
+export interface PacanidoBatchItem extends AdditionalDataHolder, Parsable {
+    /**
+     * The hashes property
+     */
+    hashes?: PacanidoHashes | null;
+    /**
+     * The id property
+     */
+    id?: number | null;
+}
+export interface PacanidoBatchLookup extends AdditionalDataHolder, Parsable {
+    /**
+     * The items property
+     */
+    items?: PacanidoBatchItem[] | null;
+}
+export interface PacanidoBatchResponse extends AdditionalDataHolder, Parsable {
+    /**
+     * The results property
+     */
+    results?: PacanidoResult[] | null;
+}
+export interface PacanidoCapabilities extends AdditionalDataHolder, Parsable {
+    /**
+     * The apiVersion property
+     */
+    apiVersion?: string | null;
+    /**
+     * Allowed values: bearer.
+     */
+    authentication?: PacanidoCapabilities_authentication | null;
+    /**
+     * The capabilities property
+     */
+    capabilities?: string[] | null;
+    /**
+     * The hashAlgorithms property
+     */
+    hashAlgorithms?: string[] | null;
+    /**
+     * The maxBatchSize property
+     */
+    maxBatchSize?: number | null;
+    /**
+     * The name property
+     */
+    name?: string | null;
+    /**
+     * The profiles property
+     */
+    profiles?: string[] | null;
+}
+export type PacanidoCapabilities_authentication = (typeof PacanidoCapabilities_authenticationObject)[keyof typeof PacanidoCapabilities_authenticationObject];
+export interface PacanidoCredit extends AdditionalDataHolder, Parsable {
+    /**
+     * The personId property
+     */
+    personId?: string | null;
+    /**
+     * Allowed values: Actor.
+     */
+    role?: PacanidoCredit_role | null;
+    /**
+     * The sortOrder property
+     */
+    sortOrder?: number | null;
+    /**
+     * The videoId property
+     */
+    videoId?: string | null;
+}
+export type PacanidoCredit_role = (typeof PacanidoCredit_roleObject)[keyof typeof PacanidoCredit_roleObject];
+export interface PacanidoDocument extends AdditionalDataHolder, Parsable {
+    /**
+     * The associatedIds property
+     */
+    associatedIds?: string[] | null;
+    /**
+     * The credits property
+     */
+    credits?: PacanidoCredit[] | null;
+    /**
+     * The people property
+     */
+    people?: PacanidoPerson[] | null;
+    /**
+     * The previewImages property
+     */
+    previewImages?: PacanidoPreview[] | null;
+    /**
+     * Allowed values: 1.
+     */
+    schemaVersion?: PacanidoDocument_schemaVersion | null;
+    /**
+     * The studios property
+     */
+    studios?: PacanidoStudio[] | null;
+    /**
+     * The tags property
+     */
+    tags?: PacanidoTag[] | null;
+    /**
+     * The versions property
+     */
+    versions?: PacanidoVersion[] | null;
+    /**
+     * The video property
+     */
+    video?: PacanidoVideo | null;
+}
+export type PacanidoDocument_schemaVersion = (typeof PacanidoDocument_schemaVersionObject)[keyof typeof PacanidoDocument_schemaVersionObject];
+export interface PacanidoHashes extends AdditionalDataHolder, Parsable {
+    /**
+     * The oshash property
+     */
+    oshash?: string | null;
+}
+export interface PacanidoLookup extends AdditionalDataHolder, Parsable {
+    /**
+     * The hashes property
+     */
+    hashes?: PacanidoHashes | null;
+}
+export interface PacanidoMatch extends AdditionalDataHolder, Parsable {
+    /**
+     * Allowed values: exact.
+     */
+    confidence?: PacanidoMatch_confidence | null;
+    /**
+     * The document property
+     */
+    document?: PacanidoDocument | null;
+}
+export type PacanidoMatch_confidence = (typeof PacanidoMatch_confidenceObject)[keyof typeof PacanidoMatch_confidenceObject];
+export interface PacanidoPerson extends AdditionalDataHolder, Parsable {
+    /**
+     * The birthDate property
+     */
+    birthDate?: DateOnly | null;
+    /**
+     * The customSocialUrl1 property
+     */
+    customSocialUrl1?: string | null;
+    /**
+     * The customSocialUrl2 property
+     */
+    customSocialUrl2?: string | null;
+    /**
+     * The customSocialUrl3 property
+     */
+    customSocialUrl3?: string | null;
+    /**
+     * The description property
+     */
+    description?: string | null;
+    /**
+     * The id property
+     */
+    id?: string | null;
+    /**
+     * The name property
+     */
+    name?: string | null;
+    /**
+     * The portrait property
+     */
+    portrait?: string | null;
+}
+export interface PacanidoPreview extends AdditionalDataHolder, Parsable {
+    /**
+     * The id property
+     */
+    id?: string | null;
+    /**
+     * The path property
+     */
+    path?: string | null;
+}
+export interface PacanidoResult extends AdditionalDataHolder, Parsable {
+    /**
+     * The id property
+     */
+    id?: number | null;
+    /**
+     * The match property
+     */
+    match?: PacanidoMatch | null;
+    /**
+     * Allowed values: match, missing.
+     */
+    status?: PacanidoResult_status | null;
+}
+export type PacanidoResult_status = (typeof PacanidoResult_statusObject)[keyof typeof PacanidoResult_statusObject];
+export interface PacanidoStudio extends AdditionalDataHolder, Parsable {
+    /**
+     * The id property
+     */
+    id?: string | null;
+    /**
+     * The name property
+     */
+    name?: string | null;
+    /**
+     * The websiteUrl property
+     */
+    websiteUrl?: string | null;
+}
+export interface PacanidoTag extends AdditionalDataHolder, Parsable {
+    /**
+     * The id property
+     */
+    id?: string | null;
+    /**
+     * The name property
+     */
+    name?: string | null;
+}
+export interface PacanidoVersion extends AdditionalDataHolder, Parsable {
+    /**
+     * The hashes property
+     */
+    hashes?: PacanidoHashes | null;
+}
+export interface PacanidoVideo extends AdditionalDataHolder, Parsable {
+    /**
+     * The description property
+     */
+    description?: string | null;
+    /**
+     * The id property
+     */
+    id?: string | null;
+    /**
+     * The primaryPreviewImageId property
+     */
+    primaryPreviewImageId?: string | null;
+    /**
+     * The publishedOn property
+     */
+    publishedOn?: DateOnly | null;
+    /**
+     * The sourceUrl property
+     */
+    sourceUrl?: string | null;
+    /**
+     * The title property
+     */
+    title?: string | null;
+}
 export interface PlatformDto extends AdditionalDataHolder, Parsable {
     /**
      * The id property
@@ -7825,6 +8431,235 @@ export function serializeOwnRatingReview(writer: SerializationWriter, ownRatingR
     writer.writeEnumValue<OwnReviewState>("state", ownRatingReview.state);
     writer.writeStringValue("text", ownRatingReview.text);
     writer.writeAdditionalData(ownRatingReview.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoBatchItem The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoBatchItem(writer: SerializationWriter, pacanidoBatchItem: Partial<PacanidoBatchItem> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoBatchItem || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<PacanidoHashes>("hashes", pacanidoBatchItem.hashes, serializePacanidoHashes);
+    writer.writeNumberValue("id", pacanidoBatchItem.id);
+    writer.writeAdditionalData(pacanidoBatchItem.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoBatchLookup The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoBatchLookup(writer: SerializationWriter, pacanidoBatchLookup: Partial<PacanidoBatchLookup> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoBatchLookup || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfObjectValues<PacanidoBatchItem>("items", pacanidoBatchLookup.items, serializePacanidoBatchItem);
+    writer.writeAdditionalData(pacanidoBatchLookup.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoBatchResponse The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoBatchResponse(writer: SerializationWriter, pacanidoBatchResponse: Partial<PacanidoBatchResponse> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoBatchResponse || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfObjectValues<PacanidoResult>("results", pacanidoBatchResponse.results, serializePacanidoResult);
+    writer.writeAdditionalData(pacanidoBatchResponse.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoCapabilities The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoCapabilities(writer: SerializationWriter, pacanidoCapabilities: Partial<PacanidoCapabilities> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoCapabilities || isSerializingDerivedType) { return; }
+    writer.writeStringValue("apiVersion", pacanidoCapabilities.apiVersion);
+    writer.writeEnumValue<PacanidoCapabilities_authentication>("authentication", pacanidoCapabilities.authentication);
+    writer.writeCollectionOfPrimitiveValues<string>("capabilities", pacanidoCapabilities.capabilities);
+    writer.writeCollectionOfPrimitiveValues<string>("hashAlgorithms", pacanidoCapabilities.hashAlgorithms);
+    writer.writeNumberValue("maxBatchSize", pacanidoCapabilities.maxBatchSize);
+    writer.writeStringValue("name", pacanidoCapabilities.name);
+    writer.writeCollectionOfPrimitiveValues<string>("profiles", pacanidoCapabilities.profiles);
+    writer.writeAdditionalData(pacanidoCapabilities.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoCredit The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoCredit(writer: SerializationWriter, pacanidoCredit: Partial<PacanidoCredit> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoCredit || isSerializingDerivedType) { return; }
+    writer.writeStringValue("personId", pacanidoCredit.personId);
+    writer.writeEnumValue<PacanidoCredit_role>("role", pacanidoCredit.role);
+    writer.writeNumberValue("sortOrder", pacanidoCredit.sortOrder);
+    writer.writeStringValue("videoId", pacanidoCredit.videoId);
+    writer.writeAdditionalData(pacanidoCredit.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoDocument The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoDocument(writer: SerializationWriter, pacanidoDocument: Partial<PacanidoDocument> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoDocument || isSerializingDerivedType) { return; }
+    writer.writeCollectionOfPrimitiveValues<string>("associatedIds", pacanidoDocument.associatedIds);
+    writer.writeCollectionOfObjectValues<PacanidoCredit>("credits", pacanidoDocument.credits, serializePacanidoCredit);
+    writer.writeCollectionOfObjectValues<PacanidoPerson>("people", pacanidoDocument.people, serializePacanidoPerson);
+    writer.writeCollectionOfObjectValues<PacanidoPreview>("previewImages", pacanidoDocument.previewImages, serializePacanidoPreview);
+    writer.writeEnumValue<PacanidoDocument_schemaVersion>("schemaVersion", pacanidoDocument.schemaVersion);
+    writer.writeCollectionOfObjectValues<PacanidoStudio>("studios", pacanidoDocument.studios, serializePacanidoStudio);
+    writer.writeCollectionOfObjectValues<PacanidoTag>("tags", pacanidoDocument.tags, serializePacanidoTag);
+    writer.writeCollectionOfObjectValues<PacanidoVersion>("versions", pacanidoDocument.versions, serializePacanidoVersion);
+    writer.writeObjectValue<PacanidoVideo>("video", pacanidoDocument.video, serializePacanidoVideo);
+    writer.writeAdditionalData(pacanidoDocument.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoHashes The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoHashes(writer: SerializationWriter, pacanidoHashes: Partial<PacanidoHashes> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoHashes || isSerializingDerivedType) { return; }
+    writer.writeStringValue("oshash", pacanidoHashes.oshash);
+    writer.writeAdditionalData(pacanidoHashes.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoLookup The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoLookup(writer: SerializationWriter, pacanidoLookup: Partial<PacanidoLookup> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoLookup || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<PacanidoHashes>("hashes", pacanidoLookup.hashes, serializePacanidoHashes);
+    writer.writeAdditionalData(pacanidoLookup.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoMatch The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoMatch(writer: SerializationWriter, pacanidoMatch: Partial<PacanidoMatch> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoMatch || isSerializingDerivedType) { return; }
+    writer.writeEnumValue<PacanidoMatch_confidence>("confidence", pacanidoMatch.confidence);
+    writer.writeObjectValue<PacanidoDocument>("document", pacanidoMatch.document, serializePacanidoDocument);
+    writer.writeAdditionalData(pacanidoMatch.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoPerson The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoPerson(writer: SerializationWriter, pacanidoPerson: Partial<PacanidoPerson> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoPerson || isSerializingDerivedType) { return; }
+    writer.writeDateOnlyValue("birthDate", pacanidoPerson.birthDate);
+    writer.writeStringValue("customSocialUrl1", pacanidoPerson.customSocialUrl1);
+    writer.writeStringValue("customSocialUrl2", pacanidoPerson.customSocialUrl2);
+    writer.writeStringValue("customSocialUrl3", pacanidoPerson.customSocialUrl3);
+    writer.writeStringValue("description", pacanidoPerson.description);
+    writer.writeStringValue("id", pacanidoPerson.id);
+    writer.writeStringValue("name", pacanidoPerson.name);
+    writer.writeStringValue("portrait", pacanidoPerson.portrait);
+    writer.writeAdditionalData(pacanidoPerson.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoPreview The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoPreview(writer: SerializationWriter, pacanidoPreview: Partial<PacanidoPreview> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoPreview || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", pacanidoPreview.id);
+    writer.writeStringValue("path", pacanidoPreview.path);
+    writer.writeAdditionalData(pacanidoPreview.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoResult The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoResult(writer: SerializationWriter, pacanidoResult: Partial<PacanidoResult> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoResult || isSerializingDerivedType) { return; }
+    writer.writeNumberValue("id", pacanidoResult.id);
+    writer.writeObjectValue<PacanidoMatch>("match", pacanidoResult.match, serializePacanidoMatch);
+    writer.writeEnumValue<PacanidoResult_status>("status", pacanidoResult.status);
+    writer.writeAdditionalData(pacanidoResult.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoStudio The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoStudio(writer: SerializationWriter, pacanidoStudio: Partial<PacanidoStudio> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoStudio || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", pacanidoStudio.id);
+    writer.writeStringValue("name", pacanidoStudio.name);
+    writer.writeStringValue("websiteUrl", pacanidoStudio.websiteUrl);
+    writer.writeAdditionalData(pacanidoStudio.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoTag The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoTag(writer: SerializationWriter, pacanidoTag: Partial<PacanidoTag> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoTag || isSerializingDerivedType) { return; }
+    writer.writeStringValue("id", pacanidoTag.id);
+    writer.writeStringValue("name", pacanidoTag.name);
+    writer.writeAdditionalData(pacanidoTag.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoVersion The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoVersion(writer: SerializationWriter, pacanidoVersion: Partial<PacanidoVersion> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoVersion || isSerializingDerivedType) { return; }
+    writer.writeObjectValue<PacanidoHashes>("hashes", pacanidoVersion.hashes, serializePacanidoHashes);
+    writer.writeAdditionalData(pacanidoVersion.additionalData);
+}
+/**
+ * Serializes information the current object
+ * @param isSerializingDerivedType A boolean indicating whether the serialization is for a derived type.
+ * @param PacanidoVideo The instance to serialize from.
+ * @param writer Serialization writer to use to serialize this model
+ */
+// @ts-ignore
+export function serializePacanidoVideo(writer: SerializationWriter, pacanidoVideo: Partial<PacanidoVideo> | undefined | null = {}, isSerializingDerivedType: boolean = false) : void {
+    if (!pacanidoVideo || isSerializingDerivedType) { return; }
+    writer.writeStringValue("description", pacanidoVideo.description);
+    writer.writeStringValue("id", pacanidoVideo.id);
+    writer.writeStringValue("primaryPreviewImageId", pacanidoVideo.primaryPreviewImageId);
+    writer.writeDateOnlyValue("publishedOn", pacanidoVideo.publishedOn);
+    writer.writeStringValue("sourceUrl", pacanidoVideo.sourceUrl);
+    writer.writeStringValue("title", pacanidoVideo.title);
+    writer.writeAdditionalData(pacanidoVideo.additionalData);
 }
 /**
  * Serializes information the current object
@@ -11111,6 +11946,37 @@ export const OwnReviewStateObject = {
     Pending: "Pending",
     Rejected: "Rejected",
     Hidden: "Hidden",
+} as const;
+/**
+ * Allowed values: bearer.
+ */
+export const PacanidoCapabilities_authenticationObject = {
+    Bearer: "bearer",
+} as const;
+/**
+ * Allowed values: Actor.
+ */
+export const PacanidoCredit_roleObject = {
+    Actor: "Actor",
+} as const;
+/**
+ * Allowed values: 1.
+ */
+export const PacanidoDocument_schemaVersionObject = {
+    One: "1",
+} as const;
+/**
+ * Allowed values: exact.
+ */
+export const PacanidoMatch_confidenceObject = {
+    Exact: "exact",
+} as const;
+/**
+ * Allowed values: match, missing.
+ */
+export const PacanidoResult_statusObject = {
+    Match: "match",
+    Missing: "missing",
 } as const;
 /**
  * Known values: Date (1), Stars (2).

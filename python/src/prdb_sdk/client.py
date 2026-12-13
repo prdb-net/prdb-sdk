@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import copy
 from dataclasses import dataclass
-from typing import Optional
+from typing import Any, Optional
 from urllib.parse import urlparse
 
 import httpx
@@ -18,6 +18,7 @@ from kiota_abstractions.authentication.api_key_authentication_provider import (
     ApiKeyAuthenticationProvider,
     KeyLocation,
 )
+from kiota_abstractions.request_information import RequestInformation
 from kiota_abstractions.request_option import RequestOption
 from kiota_bundle.default_request_adapter import DefaultRequestAdapter
 from kiota_http.kiota_client_factory import KiotaClientFactory
@@ -26,7 +27,7 @@ from kiota_http.middleware.options import RedirectHandlerOption, RetryHandlerOpt
 
 from .generated.prdb_client import PrdbClient
 
-#: Header the API expects the key in.
+#: API key header for REST requests outside Pacanido v1.
 API_KEY_HEADER = "X-Api-Key"
 
 #: Production base URL, also the default baked into the generated client.
@@ -273,6 +274,41 @@ class RetryOptions:
         return cls(max_retries=0)
 
 
+class _ApiKeyProvider(AuthenticationProvider):
+    """Keep Kiota's host check for both forms of the same credential."""
+
+    def __init__(self, key: str, host: str, base_url: str) -> None:
+        self._prefix = urlparse(base_url).path.rstrip("/") + "/pacanido/v1/"
+        self._rest = ApiKeyAuthenticationProvider(
+            KeyLocation.Header, key, API_KEY_HEADER, [host]
+        )
+        self._pacanido = ApiKeyAuthenticationProvider(
+            KeyLocation.Header, f"Bearer {key}", "Authorization", [host]
+        )
+
+    async def authenticate_request(
+        self,
+        request: RequestInformation,
+        additional_authentication_context: Optional[dict[str, Any]] = None,
+    ) -> None:
+        url = urlparse(request.url)
+        if url.scheme != "https" and not (url.scheme == "http" and url.hostname in _LOOPBACK_HOSTS):
+            raise ValueError("plain http is accepted only for a loopback address")
+        request.headers.remove(API_KEY_HEADER)
+        request.headers.remove("Authorization")
+        provider = self._pacanido if url.path.startswith(self._prefix) else self._rest
+        await provider.authenticate_request(request, additional_authentication_context or {})
+
+    def redirect(self, request: httpx.Request, original_url: httpx.URL) -> None:
+        _refuse_cross_origin_redirect(request, original_url)
+        # Kiota follows redirects below the authentication provider.
+        if request.url.path.startswith(self._prefix):
+            if key := request.headers.pop(API_KEY_HEADER, None):
+                request.headers["Authorization"] = f"Bearer {key}"
+        elif bearer := request.headers.pop("Authorization", None):
+            request.headers[API_KEY_HEADER] = bearer.removeprefix("Bearer ")
+
+
 def create_client(
     api_key: str,
     *,
@@ -283,7 +319,8 @@ def create_client(
     """Create a client authenticated with an API key.
 
     Args:
-        api_key: The API key, sent in the ``X-Api-Key`` header on every request.
+        api_key: The API key, sent as a bearer token for Pacanido v1 and in
+            ``X-Api-Key`` for other requests.
         base_url: Override the API root. Useful for a staging deployment. Must
             use ``https``, so the key never travels in cleartext -- except for
             a loopback address (``localhost``, ``127.0.0.1`` or ``::1``), where
@@ -313,13 +350,7 @@ def create_client(
         raise ValueError("api_key must not be empty")
 
     host = _resolve_host(base_url, require_https=True)
-
-    auth_provider = ApiKeyAuthenticationProvider(
-        key_location=KeyLocation.Header,
-        api_key=api_key,
-        parameter_name=API_KEY_HEADER,
-        allowed_hosts=[host],
-    )
+    auth_provider = _ApiKeyProvider(api_key, host, base_url)
 
     return _build_client(auth_provider, base_url, http_client, retry)
 
@@ -355,9 +386,9 @@ def _build_client(
 ) -> PrdbClient:
     request_adapter = DefaultRequestAdapter(
         authentication_provider=auth_provider,
-        http_client=_build_http_client(http_client, retry),
+        http_client=_build_http_client(http_client, retry, auth_provider),
     )
-    request_adapter.base_url = base_url
+    request_adapter.base_url = base_url.rstrip("/")
 
     return PrdbClient(request_adapter)
 
@@ -365,6 +396,7 @@ def _build_client(
 def _build_http_client(
     http_client: Optional[httpx.AsyncClient],
     retry: Optional[RetryOptions],
+    auth_provider: AuthenticationProvider,
 ) -> httpx.AsyncClient:
     """Build the client the request adapter sends through.
 
@@ -375,7 +407,10 @@ def _build_http_client(
     """
     options: dict[str, object] = {
         RedirectHandlerOption.get_key(): RedirectHandlerOption(
-            scrub_sensitive_headers=_refuse_cross_origin_redirect,
+            scrub_sensitive_headers=(
+                auth_provider.redirect if isinstance(auth_provider, _ApiKeyProvider)
+                else _refuse_cross_origin_redirect
+            ),
         ),
     }
 
@@ -403,7 +438,14 @@ def _build_http_client(
     if http_client is None:
         return KiotaClientFactory.create_with_custom_middleware(middleware=middleware)
 
-    return _load_middleware_onto_a_copy(http_client, middleware)
+    client = _load_middleware_onto_a_copy(http_client, middleware)
+    if isinstance(auth_provider, _ApiKeyProvider):
+        # httpx merges defaults and runs its own auth after Kiota authenticates.
+        client.headers = http_client.headers.copy()
+        client.headers.pop(API_KEY_HEADER, None)
+        client.headers.pop("Authorization", None)
+        client.auth = None
+    return client
 
 
 def _load_middleware_onto_a_copy(

@@ -4,32 +4,23 @@ using Microsoft.Kiota.Abstractions.Authentication;
 namespace Prdb.Sdk;
 
 /// <summary>
-/// Puts the API key in the <c>X-Api-Key</c> header of requests to the API host, and leaves
-/// every other request alone.
+/// Sends one credential on the configured host. Pacanido v1 requires bearer authentication
+/// and rejects requests that also carry the REST API key header.
 /// </summary>
-/// <remarks>
-/// Kiota's own <see cref="ApiKeyAuthenticationProvider"/> does exactly this, except that it
-/// refuses any scheme but <c>https</c> — a loopback address included, where the request never
-/// reaches a wire the key could be read off. Rather than let that refusal surface on the first
-/// call to a local server, the wrapper carries the same logic with the loopback exemption
-/// <see cref="PrdbClientFactory.IsLoopback"/> describes.
-/// <para>
-/// The host binding is Kiota's, unchanged: <see cref="AllowedHostsValidator"/> holds the base
-/// URL's host, and a request to anywhere else is returned unauthenticated rather than rejected,
-/// so the key cannot be attached to a URL built for another host.
-/// </para>
-/// </remarks>
 internal sealed class ApiKeyHeaderAuthenticationProvider : IAuthenticationProvider
 {
     private readonly string apiKey;
     private readonly AllowedHostsValidator validator;
+    private readonly string pacanidoPrefix;
 
     /// <param name="apiKey">The key to send.</param>
     /// <param name="allowedHost">The only host it may be sent to.</param>
-    internal ApiKeyHeaderAuthenticationProvider(string apiKey, string allowedHost)
+    /// <param name="baseUrl">API root, including any deployment path.</param>
+    internal ApiKeyHeaderAuthenticationProvider(string apiKey, string allowedHost, string baseUrl)
     {
         this.apiKey = apiKey;
         validator = new AllowedHostsValidator([allowedHost]);
+        pacanidoPrefix = new Uri(baseUrl).AbsolutePath.TrimEnd('/') + "/pacanido/v1/";
     }
 
     /// <exception cref="InvalidOperationException">
@@ -44,6 +35,8 @@ internal sealed class ApiKeyHeaderAuthenticationProvider : IAuthenticationProvid
     {
         ArgumentNullException.ThrowIfNull(request);
 
+        request.Headers.Remove(PrdbClientFactory.ApiKeyHeader);
+        request.Headers.Remove("Authorization");
         if (!validator.IsUrlHostValid(request.URI))
         {
             return Task.CompletedTask;
@@ -56,8 +49,29 @@ internal sealed class ApiKeyHeaderAuthenticationProvider : IAuthenticationProvid
                 + "for a loopback address.");
         }
 
-        request.Headers.Add(PrdbClientFactory.ApiKeyHeader, apiKey);
+        var (name, value) = Credential(request.URI);
+        request.Headers.Add(name, value);
 
         return Task.CompletedTask;
+    }
+
+    private (string Name, string Value) Credential(Uri uri) =>
+        uri.AbsolutePath.StartsWith(pacanidoPrefix, StringComparison.Ordinal)
+            ? ("Authorization", $"Bearer {apiKey}")
+            : (PrdbClientFactory.ApiKeyHeader, apiKey);
+
+    // Kiota follows redirects below the provider. Only switch an existing credential
+    // after the redirect handler has checked the origin.
+    internal void OnRedirect(HttpRequestMessage request, Uri target)
+    {
+        if (!validator.IsUrlHostValid(target) ||
+            (!request.Headers.Contains(PrdbClientFactory.ApiKeyHeader) && request.Headers.Authorization is null))
+        {
+            return;
+        }
+        request.Headers.Remove(PrdbClientFactory.ApiKeyHeader);
+        request.Headers.Authorization = null;
+        var (name, value) = Credential(target);
+        request.Headers.Add(name, value);
     }
 }

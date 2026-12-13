@@ -32,7 +32,7 @@ import (
 )
 
 const (
-	// APIKeyHeader is the header the API expects the key in.
+	// APIKeyHeader carries the key on REST requests outside Pacanido v1.
 	APIKeyHeader = "X-Api-Key"
 
 	// DefaultBaseURL is the production base URL, also the default baked into
@@ -303,8 +303,8 @@ func (o *RetryOptions) validate() error {
 	return nil
 }
 
-// NewClient creates a client authenticated with an API key, which is sent in
-// the X-Api-Key header on every request.
+// NewClient creates a client authenticated with an API key, sent as a bearer
+// token for Pacanido v1 and in X-Api-Key for other requests.
 //
 // It returns an error if apiKey is empty, or opts.BaseURL is neither an
 // absolute https URL nor a loopback http one. The https requirement keeps the
@@ -316,7 +316,7 @@ func NewClient(apiKey string, opts ...Options) (*generated.PrdbClient, error) {
 	}
 
 	options := firstOrZero(opts)
-	baseURL, host, err := resolveBaseURL(options.BaseURL, true)
+	baseURL, root, err := resolveBaseURL(options.BaseURL, true)
 	if err != nil {
 		return nil, err
 	}
@@ -324,12 +324,16 @@ func NewClient(apiKey string, opts ...Options) (*generated.PrdbClient, error) {
 	// Restricting the key to the API host means it is not attached to a URL
 	// built for another host. It says nothing about redirects, which happen a
 	// layer below; buildClient handles those.
-	validator, err := auth.NewAllowedHostsValidatorErrorCheck([]string{host})
+	validator, err := auth.NewAllowedHostsValidatorErrorCheck([]string{root.Hostname()})
 	if err != nil {
 		return nil, fmt.Errorf("prdb: building authentication provider: %w", err)
 	}
 
-	return buildClient(&apiKeyProvider{apiKey: apiKey, validator: validator}, baseURL, options)
+	return buildClient(&apiKeyProvider{
+		apiKey:         apiKey,
+		validator:      validator,
+		pacanidoPrefix: strings.TrimRight(root.EscapedPath(), "/") + "/pacanido/v1/",
+	}, baseURL, options)
 }
 
 // NewAnonymousClient creates a client without credentials.
@@ -365,17 +369,18 @@ func buildClient(
 		}
 	}
 
+	provider, _ := authProvider.(*apiKeyProvider)
 	httpClient := options.HTTPClient
 	if httpClient == nil {
 		var err error
-		httpClient, err = newHTTPClient(options.Retry)
+		httpClient, err = newHTTPClient(options.Retry, provider)
 		if err != nil {
 			return nil, err
 		}
 		recordResponseMetadata(httpClient)
 	} else {
 		// A caller-supplied client does not run Kiota's middleware, so apply the
-		// same-host redirect rule through net/http instead. Copied rather than
+		// same-origin redirect rule through net/http instead. Copied rather than
 		// mutated: the caller's client is theirs, not ours.
 		//
 		// Applied even over a CheckRedirect they set themselves. Theirs may well
@@ -383,7 +388,7 @@ func buildClient(
 		// so leaving it in charge would hand the credential to whoever answered.
 		// Ours runs first and refuses; anything it allows is then theirs to judge.
 		clone := *httpClient
-		clone.CheckRedirect = refuseCrossHostRedirectThen(httpClient.CheckRedirect)
+		clone.CheckRedirect = refuseCrossOriginRedirectThen(httpClient.CheckRedirect, provider)
 		recordResponseMetadata(&clone)
 		httpClient = &clone
 	}
@@ -394,26 +399,26 @@ func buildClient(
 		return nil, fmt.Errorf("prdb: building request adapter: %w", err)
 	}
 
-	adapter.SetBaseUrl(baseURL)
+	adapter.SetBaseUrl(strings.TrimRight(baseURL, "/"))
 
 	return generated.NewPrdbClient(adapter), nil
 }
 
 // newHTTPClient builds Kiota's default client with one change: a redirect to a
-// different host is refused instead of followed.
+// different origin is refused instead of followed.
 //
 // This is not belt and braces. The API key travels in a custom header, and
 // neither net/http nor Kiota's redirect handler strips it across hosts — both
 // only drop Authorization — so a redirect off api.prdb.net would hand the
-// credential to whoever answered. Same-host redirects are still followed.
-func newHTTPClient(retry *RetryOptions) (*nethttp.Client, error) {
+// credential to whoever answered. Same-origin redirects are still followed.
+func newHTTPClient(retry *RetryOptions, provider *apiKeyProvider) (*nethttp.Client, error) {
 	requestOptions := []abs.RequestOption{
 		// prdb accepts ordinary JSON, not gzip-encoded request bodies. Match
 		// the other three wrappers instead of Kiota Go's compression default.
 		khttp.NewCompressionOptionsReference(false),
 		&khttp.RedirectHandlerOptions{
 			MaxRedirects:   defaultMaxRedirects,
-			ShouldRedirect: sameHostOnly,
+			ShouldRedirect: sameOriginOnly,
 		},
 	}
 
@@ -439,6 +444,9 @@ func newHTTPClient(retry *RetryOptions) (*nethttp.Client, error) {
 		middlewares = withoutRetryHandler(middlewares)
 	}
 
+	if provider != nil {
+		middlewares = append(middlewares, provider)
+	}
 	return khttp.GetDefaultClient(middlewares...), nil
 }
 
@@ -454,14 +462,18 @@ func withoutRetryHandler(middlewares []khttp.Middleware) []khttp.Middleware {
 
 const defaultMaxRedirects = 5
 
-// refuseCrossHostRedirectThen refuses a redirect that leaves the API host, and
+// refuseCrossOriginRedirectThen refuses a redirect that leaves the API origin, and
 // otherwise defers to the caller's own policy.
-func refuseCrossHostRedirectThen(
+func refuseCrossOriginRedirectThen(
 	next func(req *nethttp.Request, via []*nethttp.Request) error,
+	provider *apiKeyProvider,
 ) func(req *nethttp.Request, via []*nethttp.Request) error {
 	return func(req *nethttp.Request, via []*nethttp.Request) error {
-		if err := refuseCrossHostRedirect(req, via); err != nil {
+		if err := refuseCrossOriginRedirect(req, via); err != nil {
 			return err
+		}
+		if provider != nil {
+			provider.updateCredential(req)
 		}
 		if next != nil {
 			return next(req, via)
@@ -470,16 +482,16 @@ func refuseCrossHostRedirectThen(
 	}
 }
 
-// refuseCrossHostRedirect is the net/http equivalent of sameHostOnly, for the
+// refuseCrossOriginRedirect is the net/http equivalent of sameOriginOnly, for the
 // path where a caller supplies their own client.
-func refuseCrossHostRedirect(req *nethttp.Request, via []*nethttp.Request) error {
+func refuseCrossOriginRedirect(req *nethttp.Request, via []*nethttp.Request) error {
 	if len(via) == 0 {
 		return nil
 	}
 	if len(via) >= defaultMaxRedirects {
 		return fmt.Errorf("prdb: stopped after %d redirects", defaultMaxRedirects)
 	}
-	if !strings.EqualFold(req.URL.Host, via[0].URL.Host) {
+	if !sameOrigin(req.URL, via[0].URL) {
 		return fmt.Errorf(
 			"prdb: refusing to follow a redirect from %s to %s; the api key is bound to the first host",
 			via[0].URL.Host, req.URL.Host)
@@ -487,7 +499,7 @@ func refuseCrossHostRedirect(req *nethttp.Request, via []*nethttp.Request) error
 	return nil
 }
 
-func sameHostOnly(req *nethttp.Request, res *nethttp.Response) bool {
+func sameOriginOnly(req *nethttp.Request, res *nethttp.Response) bool {
 	if res == nil || req == nil {
 		return false
 	}
@@ -506,19 +518,15 @@ func sameHostOnly(req *nethttp.Request, res *nethttp.Response) bool {
 		return false
 	}
 
-	target, err := url.Parse(location)
-	if err != nil {
-		return false
-	}
-	if !target.IsAbs() {
-		// A relative Location stays on the current host.
-		return true
-	}
-
-	return strings.EqualFold(target.Host, req.URL.Host)
+	target, err := req.URL.Parse(location)
+	return err == nil && sameOrigin(target, req.URL)
 }
 
-func resolveBaseURL(baseURL string, requireHTTPS bool) (resolved string, host string, err error) {
+func sameOrigin(left, right *url.URL) bool {
+	return strings.EqualFold(left.Scheme, right.Scheme) && strings.EqualFold(left.Host, right.Host)
+}
+
+func resolveBaseURL(baseURL string, requireHTTPS bool) (resolved string, root *url.URL, err error) {
 	if baseURL == "" {
 		baseURL = DefaultBaseURL
 	}
@@ -526,34 +534,31 @@ func resolveBaseURL(baseURL string, requireHTTPS bool) (resolved string, host st
 	parsed, parseErr := url.Parse(baseURL)
 	if parseErr != nil || !parsed.IsAbs() || parsed.Host == "" ||
 		(parsed.Scheme != "http" && parsed.Scheme != "https") {
-		return "", "", fmt.Errorf("prdb: base URL must be an absolute URL, got %q", baseURL)
+		return "", nil, fmt.Errorf("prdb: base URL must be an absolute URL, got %q", baseURL)
 	}
 
 	if requireHTTPS && parsed.Scheme != "https" && !isLoopbackHost(parsed) {
-		return "", "", fmt.Errorf(
+		return "", nil, fmt.Errorf(
 			"prdb: base URL must use https so the api key is not sent in cleartext, got %q; "+
 				"plain http is accepted for a loopback address, which no request leaves "+
 				"the machine for", baseURL)
 	}
 
-	return baseURL, parsed.Hostname(), nil
+	return baseURL, parsed, nil
 }
 
-// apiKeyProvider puts the API key in the X-Api-Key header of requests to the
-// API host, and leaves every other request alone.
-//
-// Kiota's own ApiKeyAuthenticationProvider does exactly this, except that it
-// refuses any scheme but https -- a loopback address included, where the
-// request never reaches a wire the key could be read off. Rather than let that
-// refusal surface on the first call to a local server, the wrapper carries the
-// same logic with the exemption isLoopbackHost describes.
-//
-// The host binding is Kiota's, unchanged: the validator holds the base URL's
-// host, and a request to anywhere else is returned unauthenticated rather than
-// rejected, so the key cannot be attached to a URL built for another host.
+// apiKeyProvider binds both forms of the credential to the configured host.
 type apiKeyProvider struct {
-	apiKey    string
-	validator *auth.AllowedHostsValidator
+	apiKey         string
+	validator      *auth.AllowedHostsValidator
+	pacanidoPrefix string
+}
+
+func (p *apiKeyProvider) credential(uri *url.URL) (string, string) {
+	if strings.HasPrefix(uri.EscapedPath(), p.pacanidoPrefix) {
+		return "Authorization", "Bearer " + p.apiKey
+	}
+	return APIKeyHeader, p.apiKey
 }
 
 // AuthenticateRequest implements auth.AuthenticationProvider.
@@ -571,6 +576,8 @@ func (p *apiKeyProvider) AuthenticateRequest(
 		return err
 	}
 
+	request.Headers.Remove(APIKeyHeader)
+	request.Headers.Remove("Authorization")
 	if !p.validator.IsUrlHostValid(uri) {
 		return nil
 	}
@@ -581,9 +588,28 @@ func (p *apiKeyProvider) AuthenticateRequest(
 				"loopback address", uri.String())
 	}
 
-	request.Headers.Add(APIKeyHeader, p.apiKey)
+	request.Headers.Add(p.credential(uri))
 
 	return nil
+}
+
+// Redirects run below AuthenticateRequest. Kiota calls Intercept on each hop,
+// while a supplied client calls updateCredential through CheckRedirect.
+func (p *apiKeyProvider) Intercept(pipeline khttp.Pipeline, index int, req *nethttp.Request) (*nethttp.Response, error) {
+	p.updateCredential(req)
+	return pipeline.Next(req, index)
+}
+
+func (p *apiKeyProvider) updateCredential(req *nethttp.Request) {
+	name, value := p.credential(req.URL)
+	if req.Header.Get(name) == value || !p.validator.IsUrlHostValid(req.URL) {
+		return
+	}
+	if req.Header.Get(APIKeyHeader) == p.apiKey || req.Header.Get("Authorization") == "Bearer "+p.apiKey {
+		req.Header.Del(APIKeyHeader)
+		req.Header.Del("Authorization")
+		req.Header.Set(name, value)
+	}
 }
 
 // isLoopbackHost reports whether a request to this URL stays on the machine, in

@@ -1,0 +1,52 @@
+{
+  "capabilities": {
+    "apiVersion": "1",
+    "name": "PRDB",
+    "authentication": "bearer",
+    "profiles": ["video"],
+    "capabilities": ["lookup", "batch", "artwork"],
+    "hashAlgorithms": ["oshash"],
+    "maxBatchSize": 50
+  },
+  "lookup": {"hashes": {"oshash": "0123456789abcdef"}},
+  "unknown": {"hashes": {"oshash": "aaaaaaaaaaaaaaaa"}},
+  "batch": {
+    "items": [
+      {"id": 0, "hashes": {"oshash": "0123456789abcdef"}},
+      {"id": 99, "hashes": {"oshash": "aaaaaaaaaaaaaaaa"}}
+    ]
+  },
+  "response": {
+    "results": [
+      {
+        "id": 0,
+        "status": "match",
+        "match": {
+          "confidence": "exact",
+          "document": {
+            "schemaVersion": "1",
+            "video": {
+              "id": "v1",
+              "title": "Example",
+              "sourceUrl": "https://example.test/video",
+              "primaryPreviewImageId": "p1",
+              "description": null
+            },
+            "versions": [{"hashes": {"oshash": "0123456789abcdef"}}],
+            "people": [
+              {"id": "a1", "name": "Alex", "portrait": "portrait-1", "customSocialUrl1": "https://example.test/alex"},
+              {"id": "a2", "name": "Sam"}
+            ],
+            "credits": [{"videoId": "v1", "personId": "a1", "sortOrder": 0, "role": "Actor"}],
+            "studios": [{"id": "s1", "name": "Example Studio"}],
+            "tags": [],
+            "associatedIds": [],
+            "previewImages": [{"id": "p1", "path": "preview-1"}]
+          }
+        }
+      },
+      {"id": 99, "status": "missing"}
+    ]
+  },
+  "notFound": {"title": "Not Found", "status": 404}
+}

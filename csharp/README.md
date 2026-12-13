@@ -41,10 +41,10 @@ is `client.Videos[videoId].Filehashes.GetAsync()`.
 
 ## Authentication
 
-`PrdbClientFactory.Create` sends the key in the `X-Api-Key` header, and keeps it
-on the API host: a redirect to a different origin throws
-`CrossOriginRedirectException` rather than handing your credential to whoever
-answers there. Redirects that stay on the same origin are followed normally.
+`PrdbClientFactory.Create` sends the PRDB key as a bearer token under
+`/pacanido/v1/` and in `X-Api-Key` on all other routes. The SDK selects one
+header automatically, including on same-origin redirects. It refuses redirects
+to a different origin with `CrossOriginRedirectException`.
 
 `baseUrl` must use `https`, so the key is never sent in cleartext. A loopback
 address (`localhost`, `127.0.0.1` or `[::1]`) is the exception: the request never
