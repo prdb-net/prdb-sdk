@@ -92,13 +92,20 @@ async def test_pacanido_redirects_reselect_credentials_only_on_the_same_origin()
 
 async def test_pacanido_credentials_are_bound_to_the_api_host_and_path():
     def respond(request):
-        assert request.url.host == "api.example.test"
-        assert request.headers["X-Api-Key"] == "test-key"
         assert "Authorization" not in request.headers
+        if request.url.host == "api.example.test":
+            assert request.headers["X-Api-Key"] == "test-key"
+        else:
+            assert "X-Api-Key" not in request.headers
         return httpx.Response(200, json={})
 
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
         api = create_client("test-key", base_url=BASE, http_client=http).pacanido.v1
         await api.capabilities.with_url(BASE + "/pacanido/v10/?next=/pacanido/v1/").get()
-        with pytest.raises(ValueError):
-            await api.capabilities.with_url("https://other.example.test/root/pacanido/v1/capabilities").get()
+        # Older Kiota rejects a foreign host before transport. Newer Kiota
+        # sends the request without credentials, like the other SDKs.
+        foreign = "https://other.example.test/root/pacanido/v1/capabilities"
+        try:
+            await api.capabilities.with_url(foreign).get()
+        except ValueError as error:
+            assert foreign in str(error)
