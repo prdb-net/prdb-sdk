@@ -18,6 +18,7 @@ import {
 	AnonymousAuthenticationProvider,
 	ApiKeyAuthenticationProvider,
 	ApiKeyLocation,
+	type AuthenticationProvider,
 	type RequestOption,
 } from "@microsoft/kiota-abstractions";
 import { DefaultRequestAdapter } from "@microsoft/kiota-bundle";
@@ -34,7 +35,7 @@ import {
 
 import { createPrdbClient, type PrdbClient } from "./generated/prdbClient.js";
 
-/** Header the API expects the key in. */
+/** API key header for REST requests outside Pacanido v1. */
 export const API_KEY_HEADER = "X-Api-Key";
 
 /** Production base URL, also the default baked into the generated client. */
@@ -282,7 +283,7 @@ export interface RetryOptions {
 export const RETRY_DISABLED: RetryOptions = { maxRetries: 0 };
 
 export interface ClientOptions {
-	/** The API key, sent in the `X-Api-Key` header on every request. */
+	/** The API key, sent as a bearer token for Pacanido v1 and in `X-Api-Key` elsewhere. */
 	apiKey: string;
 	/**
 	 * Override the API root. Useful for a staging deployment. Must use `https`, so the
@@ -322,15 +323,24 @@ export function createClient(options: ClientOptions): PrdbClient {
 
 	const host = hostOf(baseUrl, { requireHttps: true });
 
-	const authProvider = new ApiKeyAuthenticationProvider(
-		apiKey,
-		API_KEY_HEADER,
-		ApiKeyLocation.Header,
-		// Older Kiota validates URL.host (with port), newer releases URL.hostname.
-		new Set([host, new URL(baseUrl).hostname]),
+	// Older Kiota validates URL.host (with port), newer releases URL.hostname.
+	const base = new URL(baseUrl);
+	const hosts = new Set([host, base.hostname]);
+	const prefix = base.pathname.replace(/\/+$/, "") + "/pacanido/v1/";
+	const rest = new ApiKeyAuthenticationProvider(apiKey, API_KEY_HEADER, ApiKeyLocation.Header, hosts);
+	const pacanido = new ApiKeyAuthenticationProvider(
+		`Bearer ${apiKey}`, "Authorization", ApiKeyLocation.Header, hosts,
 	);
+	const authProvider: AuthenticationProvider = {
+		authenticateRequest(request, context) {
+			request.headers.delete(API_KEY_HEADER);
+			request.headers.delete("Authorization");
+			const provider = new URL(request.URL).pathname.startsWith(prefix) ? pacanido : rest;
+			return provider.authenticateRequest(request, context);
+		},
+	};
 
-	return buildClient(authProvider, baseUrl, customFetch, retry);
+	return buildClient(authProvider, baseUrl, customFetch, retry, prefix);
 }
 
 /**
@@ -360,14 +370,15 @@ function buildClient(
 	baseUrl: string,
 	customFetch?: FetchLike,
 	retry?: RetryOptions,
+	pacanidoPrefix?: string,
 ): PrdbClient {
 	const adapter = new DefaultRequestAdapter(
 		authProvider,
 		undefined,
 		undefined,
-		buildHttpClient(customFetch, retry),
+		buildHttpClient(customFetch, retry, pacanidoPrefix),
 	);
-	adapter.baseUrl = baseUrl;
+	adapter.baseUrl = baseUrl.replace(/\/+$/, "");
 
 	return createPrdbClient(adapter);
 }
@@ -385,13 +396,28 @@ function buildClient(
 function buildHttpClient(
 	customFetch?: FetchLike,
 	retry?: RetryOptions,
+	pacanidoPrefix?: string,
 ): HttpClient {
 	let middlewares: Middleware[] =
 		MiddlewareFactory.getDefaultMiddlewares(customFetch);
 
 	const ours = new RedirectHandler(
 		new RedirectHandlerOptions({
-			scrubSensitiveHeaders: refuseCrossOriginRedirect,
+			scrubSensitiveHeaders: (headers, original, target) => {
+				refuseCrossOriginRedirect(headers, original, target);
+				// Redirects run below the authentication provider.
+				if (!pacanidoPrefix) return;
+				const key = API_KEY_HEADER.toLowerCase();
+				if (new URL(target).pathname.startsWith(pacanidoPrefix)) {
+					if (headers[key]) {
+						headers.authorization = `Bearer ${headers[key]}`;
+						delete headers[key];
+					}
+				} else if (headers.authorization?.startsWith("Bearer ")) {
+					headers[key] = headers.authorization.slice("Bearer ".length);
+					delete headers.authorization;
+				}
+			},
 		}),
 	);
 

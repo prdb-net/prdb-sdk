@@ -21,7 +21,7 @@ namespace Prdb.Sdk;
 /// </remarks>
 public static class PrdbClientFactory
 {
-    /// <summary>Header the API expects the key in.</summary>
+    /// <summary>API key header for REST requests outside Pacanido v1.</summary>
     public const string ApiKeyHeader = "X-Api-Key";
 
     /// <summary>Production base URL, also the default baked into the generated client.</summary>
@@ -36,7 +36,7 @@ public static class PrdbClientFactory
     /// <summary>
     /// Creates a client authenticated with an API key.
     /// </summary>
-    /// <param name="apiKey">The API key, sent in the <c>X-Api-Key</c> header on every request.</param>
+    /// <param name="apiKey">The API key, sent as a bearer token for Pacanido v1 and in <c>X-Api-Key</c> elsewhere.</param>
     /// <param name="baseUrl">
     /// Override the API root. Useful for a staging deployment. Must use <c>https</c>, so the
     /// key is never sent in cleartext — except for a loopback address (<c>localhost</c>,
@@ -79,9 +79,7 @@ public static class PrdbClientFactory
 
         var host = HostOf(baseUrl, nameof(baseUrl), requireHttps: true);
 
-        // Kiota's own provider would refuse to attach the key over plain http even to a
-        // loopback address; ours makes that one exemption and is otherwise the same.
-        var authProvider = new ApiKeyHeaderAuthenticationProvider(apiKey, host);
+        var authProvider = new ApiKeyHeaderAuthenticationProvider(apiKey, host, baseUrl);
 
         return Build(authProvider, baseUrl, transport, retry, timeout);
     }
@@ -120,9 +118,9 @@ public static class PrdbClientFactory
     {
         var adapter = new DefaultRequestAdapter(
             authProvider,
-            httpClient: BuildHttpClient(transport, retry, timeout))
+            httpClient: BuildHttpClient(transport, retry, timeout, authProvider as ApiKeyHeaderAuthenticationProvider))
         {
-            BaseUrl = baseUrl,
+            BaseUrl = baseUrl.TrimEnd('/'),
         };
 
         return new PrdbClient(adapter);
@@ -135,7 +133,8 @@ public static class PrdbClientFactory
     internal static HttpClient BuildHttpClient(
         HttpMessageHandler? transport,
         PrdbRetryOptions? retry,
-        TimeSpan? timeout)
+        TimeSpan? timeout,
+        ApiKeyHeaderAuthenticationProvider? apiKey = null)
     {
         retry?.Validate(nameof(retry));
 
@@ -144,7 +143,7 @@ public static class PrdbClientFactory
             throw new ArgumentException($"Timeout must be positive, got {requested}.", nameof(timeout));
         }
 
-        var handlers = CreateHandlers(retry);
+        var handlers = CreateHandlers(retry, apiKey);
 
         HttpClient httpClient;
         if (transport is null)
@@ -185,9 +184,10 @@ public static class PrdbClientFactory
     /// rewrites has already been recorded as itself.
     /// </para>
     /// </remarks>
-    private static IList<DelegatingHandler> CreateHandlers(PrdbRetryOptions? retry)
+    private static IList<DelegatingHandler> CreateHandlers(
+        PrdbRetryOptions? retry, ApiKeyHeaderAuthenticationProvider? apiKey)
     {
-        var options = new List<IRequestOption> { RedirectOption() };
+        var options = new List<IRequestOption> { RedirectOption(apiKey) };
 
         if (retry is { MaxRetries: > 0 })
         {
@@ -286,9 +286,16 @@ public static class PrdbClientFactory
     /// either, so a redirect off the API host would hand the credential to whoever
     /// answered. Redirects that stay on the same origin are followed normally.
     /// </remarks>
-    private static RedirectHandlerOption RedirectOption() => new()
+    private static RedirectHandlerOption RedirectOption(ApiKeyHeaderAuthenticationProvider? apiKey) => new()
     {
-        ScrubSensitiveHeaders = RefuseCrossOriginRedirect,
+        ScrubSensitiveHeaders = (request, originalUri, resolver) =>
+        {
+            RefuseCrossOriginRedirect(request, originalUri, resolver);
+            if (request.RequestUri is { } target)
+            {
+                apiKey?.OnRedirect(request, target);
+            }
+        },
     };
 
     /// <param name="request">The redirect request, already pointing at the new location.</param>

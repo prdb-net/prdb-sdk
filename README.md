@@ -4,7 +4,7 @@ Official client libraries for the [prdb Public API](https://apidocs.prdb.net/),
 in Python, TypeScript, Go and C#.
 
 All four are generated with [Kiota](https://learn.microsoft.com/openapi/kiota/)
-from the API's own OpenAPI document, so every language exposes the same 70
+from the API's own OpenAPI document, so every language exposes the same 76
 operations with the same shapes. The generated code is committed, so you can
 read it here on GitHub and build the SDKs without installing a generator.
 
@@ -17,13 +17,14 @@ read it here on GitHub and build the SDKs without installing a generator.
 
 ## Authentication
 
-Every endpoint except `GET /health` requires an API key, sent in the
-`X-Api-Key` header. All four SDKs keep the key on the API host: a redirect to a
-different origin is refused rather than followed, so your credential is never
-handed to whoever answers there. They also require an `https` base URL, so it is
-never sent in cleartext — except for a loopback address (`localhost`,
-`127.0.0.1` or `::1`), where plain `http` is accepted because the request never
-leaves the machine, so a local stand-in for the API needs no certificate.
+Every endpoint except `GET /health` requires a PRDB API key. Pass the key to
+the client once. The SDK sends `Authorization: Bearer <key>` under
+`/pacanido/v1/` and `X-Api-Key` everywhere else. Sending both headers causes
+the API to reject the request.
+
+All four SDKs refuse redirects to another origin. They require an `https` base
+URL except on loopback (`localhost`, `127.0.0.1` or `::1`), where plain `http`
+works for a local server.
 
 Neither the HTTP stacks nor Kiota do this for us — they strip only
 `Authorization` across origins, and `X-Api-Key` is a custom header. It is the
@@ -34,6 +35,21 @@ All API keys and MCP connections for an account share hourly and rolling
 counts one unit per target. Interrupted MCP plans reuse their reserved units.
 `GET /rate-limit` reports the remaining units in both windows, and a `429`
 response carries a `Retry-After` header.
+
+## Pacanido v1
+
+Use `GET /pacanido/v1/capabilities` to check the connection. For
+`POST /pacanido/v1/lookup`, supply `hashes.oshash` as 16 lowercase hexadecimal
+digits. An exact match contains a sidecar document with one version. Optional
+metadata such as a portrait or publication date can be absent. Unknown and
+ambiguous hashes both return HTTP 404.
+
+`POST /pacanido/v1/lookup/batch` accepts 1–50 items with distinct integer IDs
+from 0 to 99. Use each result's ID and `status` (`match` or `missing`) to find
+the matching document. The whole batch costs one request.
+
+Pass a preview path or portrait ID from the document to
+`GET /pacanido/v1/artwork/{id}` for JPEG, PNG or WebP bytes.
 
 ## Quickstart
 

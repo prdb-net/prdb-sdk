@@ -85,8 +85,8 @@ anonymous one, the same validation, the same redirect rule. **Adding a
 capability to one means adding it to all four**, so that someone who learns one
 SDK recognises the others.
 
-One area deserves particular care. The API key travels in `X-Api-Key`, a custom
-header, and every HTTP layer underneath strips only `Authorization` (sometimes
+Pacanido v1 accepts only `Authorization: Bearer <key>`. Other routes use
+`X-Api-Key`, a custom header. The HTTP layers strip only `Authorization` (sometimes
 `Cookie`) when a redirect leaves the origin — Kiota's redirect handlers,
 `net/http`, `httpx`, `fetch` and `HttpClient` alike. A custom header rides
 straight through. Each wrapper therefore refuses cross-origin redirects itself,

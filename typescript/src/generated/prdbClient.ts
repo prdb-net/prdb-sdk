@@ -12,6 +12,8 @@ import { HealthRequestBuilderRequestsMetadata, type HealthRequestBuilder } from 
 // @ts-ignore
 import { IgnoredSitesRequestBuilderNavigationMetadata, IgnoredSitesRequestBuilderRequestsMetadata, type IgnoredSitesRequestBuilder } from './ignoredSites/index.js';
 // @ts-ignore
+import { PacanidoRequestBuilderNavigationMetadata, type PacanidoRequestBuilder } from './pacanido/index.js';
+// @ts-ignore
 import { PlatformsRequestBuilderRequestsMetadata, type PlatformsRequestBuilder } from './platforms/index.js';
 // @ts-ignore
 import { PredbRequestBuilderNavigationMetadata, PredbRequestBuilderRequestsMetadata, type PredbRequestBuilder } from './predb/index.js';
@@ -105,6 +107,10 @@ export interface PrdbClient extends BaseRequestBuilder<PrdbClient> {
      */
     get ignoredSites(): IgnoredSitesRequestBuilder;
     /**
+     * The pacanido property
+     */
+    get pacanido(): PacanidoRequestBuilder;
+    /**
      * The platforms property
      */
     get platforms(): PlatformsRequestBuilder;
@@ -179,6 +185,9 @@ export const PrdbClientNavigationMetadata: Record<Exclude<keyof PrdbClient, Keys
     ignoredSites: {
         requestsMetadata: IgnoredSitesRequestBuilderRequestsMetadata,
         navigationMetadata: IgnoredSitesRequestBuilderNavigationMetadata,
+    },
+    pacanido: {
+        navigationMetadata: PacanidoRequestBuilderNavigationMetadata,
     },
     platforms: {
         requestsMetadata: PlatformsRequestBuilderRequestsMetadata,

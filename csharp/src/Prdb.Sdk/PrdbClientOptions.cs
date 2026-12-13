@@ -7,7 +7,8 @@ namespace Prdb.Sdk;
 public sealed class PrdbClientOptions
 {
     /// <summary>
-    /// The API key, sent in the <c>X-Api-Key</c> header on every request. Leave it unset to
+    /// The API key, sent as a bearer token for Pacanido v1 and in <c>X-Api-Key</c> elsewhere.
+    /// Leave it unset to
     /// register an anonymous client, which reaches only <c>GET /health</c>.
     /// </summary>
     public string? ApiKey { get; set; }
