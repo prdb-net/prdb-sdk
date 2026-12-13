@@ -15,6 +15,17 @@ changed type is, whichever language it landed in.
 
 ## [Unreleased]
 
+## [0.30.0] - 2026-12-13
+
+### Added
+
+- All four SDKs support Pacanido v1 capabilities, single and batch OSHash
+  lookups, and binary artwork downloads. Unknown or ambiguous hashes return
+  HTTP 404 individually and a `missing` result in a batch.
+- Pass the same PRDB key as before. The SDK sends it as a bearer token under
+  `/pacanido/v1/` and in `X-Api-Key` on other routes. It selects the header
+  again on same-origin redirects and refuses cross-origin redirects.
+
 ## [0.29.0] - 2026-11-28
 
 ### Added
