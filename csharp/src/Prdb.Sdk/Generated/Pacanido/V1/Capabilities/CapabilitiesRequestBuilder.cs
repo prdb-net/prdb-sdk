@@ -34,7 +34,7 @@ namespace Prdb.Sdk.Generated.Pacanido.V1.Capabilities
         {
         }
         /// <summary>
-        /// Discovers supported operations and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
+        /// Discovers supported operations, filters and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
         /// </summary>
         /// <returns>A <see cref="global::Prdb.Sdk.Generated.Models.PacanidoCapabilities"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
@@ -63,7 +63,7 @@ namespace Prdb.Sdk.Generated.Pacanido.V1.Capabilities
             return await RequestAdapter.SendAsync<global::Prdb.Sdk.Generated.Models.PacanidoCapabilities>(requestInfo, global::Prdb.Sdk.Generated.Models.PacanidoCapabilities.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Discovers supported operations and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
+        /// Discovers supported operations, filters and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>

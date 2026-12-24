@@ -16,14 +16,22 @@ type PacanidoCapabilities struct {
     authentication *PacanidoCapabilities_authentication
     // The capabilities property
     capabilities []string
+    // The collections property
+    collections []string
+    // The filters property
+    filters PacanidoCapabilities_filtersable
     // The hashAlgorithms property
     hashAlgorithms []string
     // The maxBatchSize property
     maxBatchSize *int32
     // The name property
     name *string
+    // The profileRevisions property
+    profileRevisions PacanidoCapabilities_profileRevisionsable
     // The profiles property
     profiles []string
+    // The syncCollections property
+    syncCollections []string
 }
 // NewPacanidoCapabilities instantiates a new PacanidoCapabilities and sets the default values.
 func NewPacanidoCapabilities()(*PacanidoCapabilities) {
@@ -56,6 +64,11 @@ func (m *PacanidoCapabilities) GetAuthentication()(*PacanidoCapabilities_authent
 // returns a []string when successful
 func (m *PacanidoCapabilities) GetCapabilities()([]string) {
     return m.capabilities
+}
+// GetCollections gets the collections property value. The collections property
+// returns a []string when successful
+func (m *PacanidoCapabilities) GetCollections()([]string) {
+    return m.collections
 }
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
@@ -97,6 +110,32 @@ func (m *PacanidoCapabilities) GetFieldDeserializers()(map[string]func(i878a80d2
         }
         return nil
     }
+    res["collections"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetCollectionOfPrimitiveValues("string")
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            res := make([]string, len(val))
+            for i, v := range val {
+                if v != nil {
+                    res[i] = *(v.(*string))
+                }
+            }
+            m.SetCollections(res)
+        }
+        return nil
+    }
+    res["filters"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreatePacanidoCapabilities_filtersFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetFilters(val.(PacanidoCapabilities_filtersable))
+        }
+        return nil
+    }
     res["hashAlgorithms"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetCollectionOfPrimitiveValues("string")
         if err != nil {
@@ -133,6 +172,16 @@ func (m *PacanidoCapabilities) GetFieldDeserializers()(map[string]func(i878a80d2
         }
         return nil
     }
+    res["profileRevisions"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetObjectValue(CreatePacanidoCapabilities_profileRevisionsFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetProfileRevisions(val.(PacanidoCapabilities_profileRevisionsable))
+        }
+        return nil
+    }
     res["profiles"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetCollectionOfPrimitiveValues("string")
         if err != nil {
@@ -149,7 +198,28 @@ func (m *PacanidoCapabilities) GetFieldDeserializers()(map[string]func(i878a80d2
         }
         return nil
     }
+    res["syncCollections"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetCollectionOfPrimitiveValues("string")
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            res := make([]string, len(val))
+            for i, v := range val {
+                if v != nil {
+                    res[i] = *(v.(*string))
+                }
+            }
+            m.SetSyncCollections(res)
+        }
+        return nil
+    }
     return res
+}
+// GetFilters gets the filters property value. The filters property
+// returns a PacanidoCapabilities_filtersable when successful
+func (m *PacanidoCapabilities) GetFilters()(PacanidoCapabilities_filtersable) {
+    return m.filters
 }
 // GetHashAlgorithms gets the hashAlgorithms property value. The hashAlgorithms property
 // returns a []string when successful
@@ -166,10 +236,20 @@ func (m *PacanidoCapabilities) GetMaxBatchSize()(*int32) {
 func (m *PacanidoCapabilities) GetName()(*string) {
     return m.name
 }
+// GetProfileRevisions gets the profileRevisions property value. The profileRevisions property
+// returns a PacanidoCapabilities_profileRevisionsable when successful
+func (m *PacanidoCapabilities) GetProfileRevisions()(PacanidoCapabilities_profileRevisionsable) {
+    return m.profileRevisions
+}
 // GetProfiles gets the profiles property value. The profiles property
 // returns a []string when successful
 func (m *PacanidoCapabilities) GetProfiles()([]string) {
     return m.profiles
+}
+// GetSyncCollections gets the syncCollections property value. The syncCollections property
+// returns a []string when successful
+func (m *PacanidoCapabilities) GetSyncCollections()([]string) {
+    return m.syncCollections
 }
 // Serialize serializes information the current object
 func (m *PacanidoCapabilities) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
@@ -192,6 +272,18 @@ func (m *PacanidoCapabilities) Serialize(writer i878a80d2330e89d26896388a3f487ee
             return err
         }
     }
+    if m.GetCollections() != nil {
+        err := writer.WriteCollectionOfStringValues("collections", m.GetCollections())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteObjectValue("filters", m.GetFilters())
+        if err != nil {
+            return err
+        }
+    }
     if m.GetHashAlgorithms() != nil {
         err := writer.WriteCollectionOfStringValues("hashAlgorithms", m.GetHashAlgorithms())
         if err != nil {
@@ -210,8 +302,20 @@ func (m *PacanidoCapabilities) Serialize(writer i878a80d2330e89d26896388a3f487ee
             return err
         }
     }
+    {
+        err := writer.WriteObjectValue("profileRevisions", m.GetProfileRevisions())
+        if err != nil {
+            return err
+        }
+    }
     if m.GetProfiles() != nil {
         err := writer.WriteCollectionOfStringValues("profiles", m.GetProfiles())
+        if err != nil {
+            return err
+        }
+    }
+    if m.GetSyncCollections() != nil {
+        err := writer.WriteCollectionOfStringValues("syncCollections", m.GetSyncCollections())
         if err != nil {
             return err
         }
@@ -240,6 +344,14 @@ func (m *PacanidoCapabilities) SetAuthentication(value *PacanidoCapabilities_aut
 func (m *PacanidoCapabilities) SetCapabilities(value []string)() {
     m.capabilities = value
 }
+// SetCollections sets the collections property value. The collections property
+func (m *PacanidoCapabilities) SetCollections(value []string)() {
+    m.collections = value
+}
+// SetFilters sets the filters property value. The filters property
+func (m *PacanidoCapabilities) SetFilters(value PacanidoCapabilities_filtersable)() {
+    m.filters = value
+}
 // SetHashAlgorithms sets the hashAlgorithms property value. The hashAlgorithms property
 func (m *PacanidoCapabilities) SetHashAlgorithms(value []string)() {
     m.hashAlgorithms = value
@@ -252,9 +364,17 @@ func (m *PacanidoCapabilities) SetMaxBatchSize(value *int32)() {
 func (m *PacanidoCapabilities) SetName(value *string)() {
     m.name = value
 }
+// SetProfileRevisions sets the profileRevisions property value. The profileRevisions property
+func (m *PacanidoCapabilities) SetProfileRevisions(value PacanidoCapabilities_profileRevisionsable)() {
+    m.profileRevisions = value
+}
 // SetProfiles sets the profiles property value. The profiles property
 func (m *PacanidoCapabilities) SetProfiles(value []string)() {
     m.profiles = value
+}
+// SetSyncCollections sets the syncCollections property value. The syncCollections property
+func (m *PacanidoCapabilities) SetSyncCollections(value []string)() {
+    m.syncCollections = value
 }
 type PacanidoCapabilitiesable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
@@ -262,15 +382,23 @@ type PacanidoCapabilitiesable interface {
     GetApiVersion()(*string)
     GetAuthentication()(*PacanidoCapabilities_authentication)
     GetCapabilities()([]string)
+    GetCollections()([]string)
+    GetFilters()(PacanidoCapabilities_filtersable)
     GetHashAlgorithms()([]string)
     GetMaxBatchSize()(*int32)
     GetName()(*string)
+    GetProfileRevisions()(PacanidoCapabilities_profileRevisionsable)
     GetProfiles()([]string)
+    GetSyncCollections()([]string)
     SetApiVersion(value *string)()
     SetAuthentication(value *PacanidoCapabilities_authentication)()
     SetCapabilities(value []string)()
+    SetCollections(value []string)()
+    SetFilters(value PacanidoCapabilities_filtersable)()
     SetHashAlgorithms(value []string)()
     SetMaxBatchSize(value *int32)()
     SetName(value *string)()
+    SetProfileRevisions(value PacanidoCapabilities_profileRevisionsable)()
     SetProfiles(value []string)()
+    SetSyncCollections(value []string)()
 }

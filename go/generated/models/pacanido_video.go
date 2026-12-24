@@ -10,14 +10,30 @@ import (
 type PacanidoVideo struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
+    // The customInteger1 property
+    customInteger1 *int32
+    // The customString1 property
+    customString1 *string
+    // The customString2 property
+    customString2 *string
+    // The customString3 property
+    customString3 *string
+    // The customString4 property
+    customString4 *string
     // The description property
     description *string
+    // The externalId1 property
+    externalId1 *string
+    // The externalId2 property
+    externalId2 *string
     // The id property
     id *string
     // The primaryPreviewImageId property
     primaryPreviewImageId *string
     // The publishedOn property
     publishedOn *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
+    // The sourceId property
+    sourceId *string
     // The sourceUrl property
     sourceUrl *string
     // The title property
@@ -40,15 +56,100 @@ func CreatePacanidoVideoFromDiscriminatorValue(parseNode i878a80d2330e89d2689638
 func (m *PacanidoVideo) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
+// GetCustomInteger1 gets the customInteger1 property value. The customInteger1 property
+// returns a *int32 when successful
+func (m *PacanidoVideo) GetCustomInteger1()(*int32) {
+    return m.customInteger1
+}
+// GetCustomString1 gets the customString1 property value. The customString1 property
+// returns a *string when successful
+func (m *PacanidoVideo) GetCustomString1()(*string) {
+    return m.customString1
+}
+// GetCustomString2 gets the customString2 property value. The customString2 property
+// returns a *string when successful
+func (m *PacanidoVideo) GetCustomString2()(*string) {
+    return m.customString2
+}
+// GetCustomString3 gets the customString3 property value. The customString3 property
+// returns a *string when successful
+func (m *PacanidoVideo) GetCustomString3()(*string) {
+    return m.customString3
+}
+// GetCustomString4 gets the customString4 property value. The customString4 property
+// returns a *string when successful
+func (m *PacanidoVideo) GetCustomString4()(*string) {
+    return m.customString4
+}
 // GetDescription gets the description property value. The description property
 // returns a *string when successful
 func (m *PacanidoVideo) GetDescription()(*string) {
     return m.description
 }
+// GetExternalId1 gets the externalId1 property value. The externalId1 property
+// returns a *string when successful
+func (m *PacanidoVideo) GetExternalId1()(*string) {
+    return m.externalId1
+}
+// GetExternalId2 gets the externalId2 property value. The externalId2 property
+// returns a *string when successful
+func (m *PacanidoVideo) GetExternalId2()(*string) {
+    return m.externalId2
+}
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
 func (m *PacanidoVideo) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+    res["customInteger1"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger1(val)
+        }
+        return nil
+    }
+    res["customString1"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString1(val)
+        }
+        return nil
+    }
+    res["customString2"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString2(val)
+        }
+        return nil
+    }
+    res["customString3"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString3(val)
+        }
+        return nil
+    }
+    res["customString4"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString4(val)
+        }
+        return nil
+    }
     res["description"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -56,6 +157,26 @@ func (m *PacanidoVideo) GetFieldDeserializers()(map[string]func(i878a80d2330e89d
         }
         if val != nil {
             m.SetDescription(val)
+        }
+        return nil
+    }
+    res["externalId1"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetExternalId1(val)
+        }
+        return nil
+    }
+    res["externalId2"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetExternalId2(val)
         }
         return nil
     }
@@ -86,6 +207,16 @@ func (m *PacanidoVideo) GetFieldDeserializers()(map[string]func(i878a80d2330e89d
         }
         if val != nil {
             m.SetPublishedOn(val)
+        }
+        return nil
+    }
+    res["sourceId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetSourceId(val)
         }
         return nil
     }
@@ -126,6 +257,11 @@ func (m *PacanidoVideo) GetPrimaryPreviewImageId()(*string) {
 func (m *PacanidoVideo) GetPublishedOn()(*i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly) {
     return m.publishedOn
 }
+// GetSourceId gets the sourceId property value. The sourceId property
+// returns a *string when successful
+func (m *PacanidoVideo) GetSourceId()(*string) {
+    return m.sourceId
+}
 // GetSourceUrl gets the sourceUrl property value. The sourceUrl property
 // returns a *string when successful
 func (m *PacanidoVideo) GetSourceUrl()(*string) {
@@ -139,7 +275,49 @@ func (m *PacanidoVideo) GetTitle()(*string) {
 // Serialize serializes information the current object
 func (m *PacanidoVideo) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
+        err := writer.WriteInt32Value("customInteger1", m.GetCustomInteger1())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString1", m.GetCustomString1())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString2", m.GetCustomString2())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString3", m.GetCustomString3())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString4", m.GetCustomString4())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteStringValue("description", m.GetDescription())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("externalId1", m.GetExternalId1())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("externalId2", m.GetExternalId2())
         if err != nil {
             return err
         }
@@ -158,6 +336,12 @@ func (m *PacanidoVideo) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
     }
     {
         err := writer.WriteDateOnlyValue("publishedOn", m.GetPublishedOn())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("sourceId", m.GetSourceId())
         if err != nil {
             return err
         }
@@ -186,9 +370,37 @@ func (m *PacanidoVideo) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0
 func (m *PacanidoVideo) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
+// SetCustomInteger1 sets the customInteger1 property value. The customInteger1 property
+func (m *PacanidoVideo) SetCustomInteger1(value *int32)() {
+    m.customInteger1 = value
+}
+// SetCustomString1 sets the customString1 property value. The customString1 property
+func (m *PacanidoVideo) SetCustomString1(value *string)() {
+    m.customString1 = value
+}
+// SetCustomString2 sets the customString2 property value. The customString2 property
+func (m *PacanidoVideo) SetCustomString2(value *string)() {
+    m.customString2 = value
+}
+// SetCustomString3 sets the customString3 property value. The customString3 property
+func (m *PacanidoVideo) SetCustomString3(value *string)() {
+    m.customString3 = value
+}
+// SetCustomString4 sets the customString4 property value. The customString4 property
+func (m *PacanidoVideo) SetCustomString4(value *string)() {
+    m.customString4 = value
+}
 // SetDescription sets the description property value. The description property
 func (m *PacanidoVideo) SetDescription(value *string)() {
     m.description = value
+}
+// SetExternalId1 sets the externalId1 property value. The externalId1 property
+func (m *PacanidoVideo) SetExternalId1(value *string)() {
+    m.externalId1 = value
+}
+// SetExternalId2 sets the externalId2 property value. The externalId2 property
+func (m *PacanidoVideo) SetExternalId2(value *string)() {
+    m.externalId2 = value
 }
 // SetId sets the id property value. The id property
 func (m *PacanidoVideo) SetId(value *string)() {
@@ -202,6 +414,10 @@ func (m *PacanidoVideo) SetPrimaryPreviewImageId(value *string)() {
 func (m *PacanidoVideo) SetPublishedOn(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)() {
     m.publishedOn = value
 }
+// SetSourceId sets the sourceId property value. The sourceId property
+func (m *PacanidoVideo) SetSourceId(value *string)() {
+    m.sourceId = value
+}
 // SetSourceUrl sets the sourceUrl property value. The sourceUrl property
 func (m *PacanidoVideo) SetSourceUrl(value *string)() {
     m.sourceUrl = value
@@ -213,16 +429,32 @@ func (m *PacanidoVideo) SetTitle(value *string)() {
 type PacanidoVideoable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetCustomInteger1()(*int32)
+    GetCustomString1()(*string)
+    GetCustomString2()(*string)
+    GetCustomString3()(*string)
+    GetCustomString4()(*string)
     GetDescription()(*string)
+    GetExternalId1()(*string)
+    GetExternalId2()(*string)
     GetId()(*string)
     GetPrimaryPreviewImageId()(*string)
     GetPublishedOn()(*i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)
+    GetSourceId()(*string)
     GetSourceUrl()(*string)
     GetTitle()(*string)
+    SetCustomInteger1(value *int32)()
+    SetCustomString1(value *string)()
+    SetCustomString2(value *string)()
+    SetCustomString3(value *string)()
+    SetCustomString4(value *string)()
     SetDescription(value *string)()
+    SetExternalId1(value *string)()
+    SetExternalId2(value *string)()
     SetId(value *string)()
     SetPrimaryPreviewImageId(value *string)()
     SetPublishedOn(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)()
+    SetSourceId(value *string)()
     SetSourceUrl(value *string)()
     SetTitle(value *string)()
 }

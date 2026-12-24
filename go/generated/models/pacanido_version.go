@@ -11,7 +11,9 @@ type PacanidoVersion struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
     // The hashes property
-    hashes PacanidoHashesable
+    hashes PacanidoVersionHashesable
+    // The id property
+    id *string
 }
 // NewPacanidoVersion instantiates a new PacanidoVersion and sets the default values.
 func NewPacanidoVersion()(*PacanidoVersion) {
@@ -35,26 +37,47 @@ func (m *PacanidoVersion) GetAdditionalData()(map[string]any) {
 func (m *PacanidoVersion) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
     res["hashes"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
-        val, err := n.GetObjectValue(CreatePacanidoHashesFromDiscriminatorValue)
+        val, err := n.GetObjectValue(CreatePacanidoVersionHashesFromDiscriminatorValue)
         if err != nil {
             return err
         }
         if val != nil {
-            m.SetHashes(val.(PacanidoHashesable))
+            m.SetHashes(val.(PacanidoVersionHashesable))
+        }
+        return nil
+    }
+    res["id"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetId(val)
         }
         return nil
     }
     return res
 }
 // GetHashes gets the hashes property value. The hashes property
-// returns a PacanidoHashesable when successful
-func (m *PacanidoVersion) GetHashes()(PacanidoHashesable) {
+// returns a PacanidoVersionHashesable when successful
+func (m *PacanidoVersion) GetHashes()(PacanidoVersionHashesable) {
     return m.hashes
+}
+// GetId gets the id property value. The id property
+// returns a *string when successful
+func (m *PacanidoVersion) GetId()(*string) {
+    return m.id
 }
 // Serialize serializes information the current object
 func (m *PacanidoVersion) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
         err := writer.WriteObjectValue("hashes", m.GetHashes())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("id", m.GetId())
         if err != nil {
             return err
         }
@@ -72,12 +95,18 @@ func (m *PacanidoVersion) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
 // SetHashes sets the hashes property value. The hashes property
-func (m *PacanidoVersion) SetHashes(value PacanidoHashesable)() {
+func (m *PacanidoVersion) SetHashes(value PacanidoVersionHashesable)() {
     m.hashes = value
+}
+// SetId sets the id property value. The id property
+func (m *PacanidoVersion) SetId(value *string)() {
+    m.id = value
 }
 type PacanidoVersionable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
-    GetHashes()(PacanidoHashesable)
-    SetHashes(value PacanidoHashesable)()
+    GetHashes()(PacanidoVersionHashesable)
+    GetId()(*string)
+    SetHashes(value PacanidoVersionHashesable)()
+    SetId(value *string)()
 }

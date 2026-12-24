@@ -8,7 +8,11 @@ from typing import Any, Optional, TYPE_CHECKING, Union
 if TYPE_CHECKING:
     from .artwork.artwork_request_builder import ArtworkRequestBuilder
     from .capabilities.capabilities_request_builder import CapabilitiesRequestBuilder
+    from .catalog.catalog_request_builder import CatalogRequestBuilder
     from .lookup.lookup_request_builder import LookupRequestBuilder
+    from .search.search_request_builder import SearchRequestBuilder
+    from .sync.sync_request_builder import SyncRequestBuilder
+    from .video.video_request_builder import VideoRequestBuilder
 
 class V1RequestBuilder(BaseRequestBuilder):
     """
@@ -42,6 +46,15 @@ class V1RequestBuilder(BaseRequestBuilder):
         return CapabilitiesRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
+    def catalog(self) -> CatalogRequestBuilder:
+        """
+        The catalog property
+        """
+        from .catalog.catalog_request_builder import CatalogRequestBuilder
+
+        return CatalogRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
     def lookup(self) -> LookupRequestBuilder:
         """
         The lookup property
@@ -49,5 +62,32 @@ class V1RequestBuilder(BaseRequestBuilder):
         from .lookup.lookup_request_builder import LookupRequestBuilder
 
         return LookupRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def search(self) -> SearchRequestBuilder:
+        """
+        The search property
+        """
+        from .search.search_request_builder import SearchRequestBuilder
+
+        return SearchRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def sync(self) -> SyncRequestBuilder:
+        """
+        The sync property
+        """
+        from .sync.sync_request_builder import SyncRequestBuilder
+
+        return SyncRequestBuilder(self.request_adapter, self.path_parameters)
+    
+    @property
+    def video(self) -> VideoRequestBuilder:
+        """
+        The video property
+        """
+        from .video.video_request_builder import VideoRequestBuilder
+
+        return VideoRequestBuilder(self.request_adapter, self.path_parameters)
     
 

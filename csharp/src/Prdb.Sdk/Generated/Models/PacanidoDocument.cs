@@ -22,6 +22,14 @@ namespace Prdb.Sdk.Generated.Models
 #else
         public List<string> AssociatedIds { get; set; }
 #endif
+        /// <summary>The categories property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Prdb.Sdk.Generated.Models.PacanidoTag>? Categories { get; set; }
+#nullable restore
+#else
+        public List<global::Prdb.Sdk.Generated.Models.PacanidoTag> Categories { get; set; }
+#endif
         /// <summary>The credits property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -46,8 +54,26 @@ namespace Prdb.Sdk.Generated.Models
 #else
         public List<global::Prdb.Sdk.Generated.Models.PacanidoPreview> PreviewImages { get; set; }
 #endif
+        /// <summary>The profileId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ProfileId { get; set; }
+#nullable restore
+#else
+        public string ProfileId { get; set; }
+#endif
+        /// <summary>The profileRevision property</summary>
+        public int? ProfileRevision { get; set; }
         /// <summary>Allowed values: 1.</summary>
         public global::Prdb.Sdk.Generated.Models.PacanidoDocument_schemaVersion? SchemaVersion { get; set; }
+        /// <summary>The sources property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<global::Prdb.Sdk.Generated.Models.PacanidoSource>? Sources { get; set; }
+#nullable restore
+#else
+        public List<global::Prdb.Sdk.Generated.Models.PacanidoSource> Sources { get; set; }
+#endif
         /// <summary>The studios property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -106,10 +132,14 @@ namespace Prdb.Sdk.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "associatedIds", n => { AssociatedIds = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "categories", n => { Categories = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoTag>(global::Prdb.Sdk.Generated.Models.PacanidoTag.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "credits", n => { Credits = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoCredit>(global::Prdb.Sdk.Generated.Models.PacanidoCredit.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "people", n => { People = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoPerson>(global::Prdb.Sdk.Generated.Models.PacanidoPerson.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "previewImages", n => { PreviewImages = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoPreview>(global::Prdb.Sdk.Generated.Models.PacanidoPreview.CreateFromDiscriminatorValue)?.AsList(); } },
+                { "profileId", n => { ProfileId = n.GetStringValue(); } },
+                { "profileRevision", n => { ProfileRevision = n.GetIntValue(); } },
                 { "schemaVersion", n => { SchemaVersion = n.GetEnumValue<global::Prdb.Sdk.Generated.Models.PacanidoDocument_schemaVersion>(); } },
+                { "sources", n => { Sources = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoSource>(global::Prdb.Sdk.Generated.Models.PacanidoSource.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "studios", n => { Studios = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoStudio>(global::Prdb.Sdk.Generated.Models.PacanidoStudio.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "tags", n => { Tags = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoTag>(global::Prdb.Sdk.Generated.Models.PacanidoTag.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "versions", n => { Versions = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoVersion>(global::Prdb.Sdk.Generated.Models.PacanidoVersion.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -124,10 +154,14 @@ namespace Prdb.Sdk.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteCollectionOfPrimitiveValues<string>("associatedIds", AssociatedIds);
+            writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoTag>("categories", Categories);
             writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoCredit>("credits", Credits);
             writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoPerson>("people", People);
             writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoPreview>("previewImages", PreviewImages);
+            writer.WriteStringValue("profileId", ProfileId);
+            writer.WriteIntValue("profileRevision", ProfileRevision);
             writer.WriteEnumValue<global::Prdb.Sdk.Generated.Models.PacanidoDocument_schemaVersion>("schemaVersion", SchemaVersion);
+            writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoSource>("sources", Sources);
             writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoStudio>("studios", Studios);
             writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoTag>("tags", Tags);
             writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.PacanidoVersion>("versions", Versions);

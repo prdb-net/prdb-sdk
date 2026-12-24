@@ -6,7 +6,15 @@ import { ArtworkRequestBuilderNavigationMetadata, type ArtworkRequestBuilder } f
 // @ts-ignore
 import { CapabilitiesRequestBuilderRequestsMetadata, type CapabilitiesRequestBuilder } from './capabilities/index.js';
 // @ts-ignore
+import { CatalogRequestBuilderRequestsMetadata, type CatalogRequestBuilder } from './catalog/index.js';
+// @ts-ignore
 import { LookupRequestBuilderNavigationMetadata, LookupRequestBuilderRequestsMetadata, type LookupRequestBuilder } from './lookup/index.js';
+// @ts-ignore
+import { SearchRequestBuilderRequestsMetadata, type SearchRequestBuilder } from './search/index.js';
+// @ts-ignore
+import { SyncRequestBuilderRequestsMetadata, type SyncRequestBuilder } from './sync/index.js';
+// @ts-ignore
+import { type VideoRequestBuilder, VideoRequestBuilderRequestsMetadata } from './video/index.js';
 // @ts-ignore
 import { type BaseRequestBuilder, type KeysToExcludeForNavigationMetadata, type NavigationMetadata } from '@microsoft/kiota-abstractions';
 
@@ -23,9 +31,25 @@ export interface V1RequestBuilder extends BaseRequestBuilder<V1RequestBuilder> {
      */
     get capabilities(): CapabilitiesRequestBuilder;
     /**
+     * The catalog property
+     */
+    get catalog(): CatalogRequestBuilder;
+    /**
      * The lookup property
      */
     get lookup(): LookupRequestBuilder;
+    /**
+     * The search property
+     */
+    get search(): SearchRequestBuilder;
+    /**
+     * The sync property
+     */
+    get sync(): SyncRequestBuilder;
+    /**
+     * The video property
+     */
+    get video(): VideoRequestBuilder;
 }
 /**
  * Uri template for the request builder.
@@ -41,9 +65,21 @@ export const V1RequestBuilderNavigationMetadata: Record<Exclude<keyof V1RequestB
     capabilities: {
         requestsMetadata: CapabilitiesRequestBuilderRequestsMetadata,
     },
+    catalog: {
+        requestsMetadata: CatalogRequestBuilderRequestsMetadata,
+    },
     lookup: {
         requestsMetadata: LookupRequestBuilderRequestsMetadata,
         navigationMetadata: LookupRequestBuilderNavigationMetadata,
+    },
+    search: {
+        requestsMetadata: SearchRequestBuilderRequestsMetadata,
+    },
+    sync: {
+        requestsMetadata: SyncRequestBuilderRequestsMetadata,
+    },
+    video: {
+        requestsMetadata: VideoRequestBuilderRequestsMetadata,
     },
 };
 /* tslint:enable */

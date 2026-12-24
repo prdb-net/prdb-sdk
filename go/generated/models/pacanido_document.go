@@ -12,14 +12,22 @@ type PacanidoDocument struct {
     additionalData map[string]any
     // The associatedIds property
     associatedIds []string
+    // The categories property
+    categories []PacanidoTagable
     // The credits property
     credits []PacanidoCreditable
     // The people property
     people []PacanidoPersonable
     // The previewImages property
     previewImages []PacanidoPreviewable
+    // The profileId property
+    profileId *string
+    // The profileRevision property
+    profileRevision *int32
     // Allowed values: 1.
     schemaVersion *PacanidoDocument_schemaVersion
+    // The sources property
+    sources []PacanidoSourceable
     // The studios property
     studios []PacanidoStudioable
     // The tags property
@@ -51,6 +59,11 @@ func (m *PacanidoDocument) GetAdditionalData()(map[string]any) {
 func (m *PacanidoDocument) GetAssociatedIds()([]string) {
     return m.associatedIds
 }
+// GetCategories gets the categories property value. The categories property
+// returns a []PacanidoTagable when successful
+func (m *PacanidoDocument) GetCategories()([]PacanidoTagable) {
+    return m.categories
+}
 // GetCredits gets the credits property value. The credits property
 // returns a []PacanidoCreditable when successful
 func (m *PacanidoDocument) GetCredits()([]PacanidoCreditable) {
@@ -73,6 +86,22 @@ func (m *PacanidoDocument) GetFieldDeserializers()(map[string]func(i878a80d2330e
                 }
             }
             m.SetAssociatedIds(res)
+        }
+        return nil
+    }
+    res["categories"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetCollectionOfObjectValues(CreatePacanidoTagFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            res := make([]PacanidoTagable, len(val))
+            for i, v := range val {
+                if v != nil {
+                    res[i] = v.(PacanidoTagable)
+                }
+            }
+            m.SetCategories(res)
         }
         return nil
     }
@@ -124,6 +153,26 @@ func (m *PacanidoDocument) GetFieldDeserializers()(map[string]func(i878a80d2330e
         }
         return nil
     }
+    res["profileId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetProfileId(val)
+        }
+        return nil
+    }
+    res["profileRevision"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetProfileRevision(val)
+        }
+        return nil
+    }
     res["schemaVersion"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetEnumValue(ParsePacanidoDocument_schemaVersion)
         if err != nil {
@@ -131,6 +180,22 @@ func (m *PacanidoDocument) GetFieldDeserializers()(map[string]func(i878a80d2330e
         }
         if val != nil {
             m.SetSchemaVersion(val.(*PacanidoDocument_schemaVersion))
+        }
+        return nil
+    }
+    res["sources"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetCollectionOfObjectValues(CreatePacanidoSourceFromDiscriminatorValue)
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            res := make([]PacanidoSourceable, len(val))
+            for i, v := range val {
+                if v != nil {
+                    res[i] = v.(PacanidoSourceable)
+                }
+            }
+            m.SetSources(res)
         }
         return nil
     }
@@ -204,10 +269,25 @@ func (m *PacanidoDocument) GetPeople()([]PacanidoPersonable) {
 func (m *PacanidoDocument) GetPreviewImages()([]PacanidoPreviewable) {
     return m.previewImages
 }
+// GetProfileId gets the profileId property value. The profileId property
+// returns a *string when successful
+func (m *PacanidoDocument) GetProfileId()(*string) {
+    return m.profileId
+}
+// GetProfileRevision gets the profileRevision property value. The profileRevision property
+// returns a *int32 when successful
+func (m *PacanidoDocument) GetProfileRevision()(*int32) {
+    return m.profileRevision
+}
 // GetSchemaVersion gets the schemaVersion property value. Allowed values: 1.
 // returns a *PacanidoDocument_schemaVersion when successful
 func (m *PacanidoDocument) GetSchemaVersion()(*PacanidoDocument_schemaVersion) {
     return m.schemaVersion
+}
+// GetSources gets the sources property value. The sources property
+// returns a []PacanidoSourceable when successful
+func (m *PacanidoDocument) GetSources()([]PacanidoSourceable) {
+    return m.sources
 }
 // GetStudios gets the studios property value. The studios property
 // returns a []PacanidoStudioable when successful
@@ -233,6 +313,18 @@ func (m *PacanidoDocument) GetVideo()(PacanidoVideoable) {
 func (m *PacanidoDocument) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     if m.GetAssociatedIds() != nil {
         err := writer.WriteCollectionOfStringValues("associatedIds", m.GetAssociatedIds())
+        if err != nil {
+            return err
+        }
+    }
+    if m.GetCategories() != nil {
+        cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetCategories()))
+        for i, v := range m.GetCategories() {
+            if v != nil {
+                cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+            }
+        }
+        err := writer.WriteCollectionOfObjectValues("categories", cast)
         if err != nil {
             return err
         }
@@ -273,9 +365,33 @@ func (m *PacanidoDocument) Serialize(writer i878a80d2330e89d26896388a3f487eef27b
             return err
         }
     }
+    {
+        err := writer.WriteStringValue("profileId", m.GetProfileId())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("profileRevision", m.GetProfileRevision())
+        if err != nil {
+            return err
+        }
+    }
     if m.GetSchemaVersion() != nil {
         cast := (*m.GetSchemaVersion()).String()
         err := writer.WriteStringValue("schemaVersion", &cast)
+        if err != nil {
+            return err
+        }
+    }
+    if m.GetSources() != nil {
+        cast := make([]i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable, len(m.GetSources()))
+        for i, v := range m.GetSources() {
+            if v != nil {
+                cast[i] = v.(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable)
+            }
+        }
+        err := writer.WriteCollectionOfObjectValues("sources", cast)
         if err != nil {
             return err
         }
@@ -338,6 +454,10 @@ func (m *PacanidoDocument) SetAdditionalData(value map[string]any)() {
 func (m *PacanidoDocument) SetAssociatedIds(value []string)() {
     m.associatedIds = value
 }
+// SetCategories sets the categories property value. The categories property
+func (m *PacanidoDocument) SetCategories(value []PacanidoTagable)() {
+    m.categories = value
+}
 // SetCredits sets the credits property value. The credits property
 func (m *PacanidoDocument) SetCredits(value []PacanidoCreditable)() {
     m.credits = value
@@ -350,9 +470,21 @@ func (m *PacanidoDocument) SetPeople(value []PacanidoPersonable)() {
 func (m *PacanidoDocument) SetPreviewImages(value []PacanidoPreviewable)() {
     m.previewImages = value
 }
+// SetProfileId sets the profileId property value. The profileId property
+func (m *PacanidoDocument) SetProfileId(value *string)() {
+    m.profileId = value
+}
+// SetProfileRevision sets the profileRevision property value. The profileRevision property
+func (m *PacanidoDocument) SetProfileRevision(value *int32)() {
+    m.profileRevision = value
+}
 // SetSchemaVersion sets the schemaVersion property value. Allowed values: 1.
 func (m *PacanidoDocument) SetSchemaVersion(value *PacanidoDocument_schemaVersion)() {
     m.schemaVersion = value
+}
+// SetSources sets the sources property value. The sources property
+func (m *PacanidoDocument) SetSources(value []PacanidoSourceable)() {
+    m.sources = value
 }
 // SetStudios sets the studios property value. The studios property
 func (m *PacanidoDocument) SetStudios(value []PacanidoStudioable)() {
@@ -374,19 +506,27 @@ type PacanidoDocumentable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetAssociatedIds()([]string)
+    GetCategories()([]PacanidoTagable)
     GetCredits()([]PacanidoCreditable)
     GetPeople()([]PacanidoPersonable)
     GetPreviewImages()([]PacanidoPreviewable)
+    GetProfileId()(*string)
+    GetProfileRevision()(*int32)
     GetSchemaVersion()(*PacanidoDocument_schemaVersion)
+    GetSources()([]PacanidoSourceable)
     GetStudios()([]PacanidoStudioable)
     GetTags()([]PacanidoTagable)
     GetVersions()([]PacanidoVersionable)
     GetVideo()(PacanidoVideoable)
     SetAssociatedIds(value []string)()
+    SetCategories(value []PacanidoTagable)()
     SetCredits(value []PacanidoCreditable)()
     SetPeople(value []PacanidoPersonable)()
     SetPreviewImages(value []PacanidoPreviewable)()
+    SetProfileId(value *string)()
+    SetProfileRevision(value *int32)()
     SetSchemaVersion(value *PacanidoDocument_schemaVersion)()
+    SetSources(value []PacanidoSourceable)()
     SetStudios(value []PacanidoStudioable)()
     SetTags(value []PacanidoTagable)()
     SetVersions(value []PacanidoVersionable)()

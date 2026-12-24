@@ -17,6 +17,30 @@ namespace Prdb.Sdk.Generated.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>The birthDate property</summary>
         public Date? BirthDate { get; set; }
+        /// <summary>The countryId property</summary>
+        public int? CountryId { get; set; }
+        /// <summary>The customInteger1 property</summary>
+        public int? CustomInteger1 { get; set; }
+        /// <summary>The customInteger10 property</summary>
+        public int? CustomInteger10 { get; set; }
+        /// <summary>The customInteger11 property</summary>
+        public int? CustomInteger11 { get; set; }
+        /// <summary>The customInteger2 property</summary>
+        public int? CustomInteger2 { get; set; }
+        /// <summary>The customInteger3 property</summary>
+        public int? CustomInteger3 { get; set; }
+        /// <summary>The customInteger4 property</summary>
+        public int? CustomInteger4 { get; set; }
+        /// <summary>The customInteger5 property</summary>
+        public int? CustomInteger5 { get; set; }
+        /// <summary>The customInteger6 property</summary>
+        public int? CustomInteger6 { get; set; }
+        /// <summary>The customInteger7 property</summary>
+        public int? CustomInteger7 { get; set; }
+        /// <summary>The customInteger8 property</summary>
+        public int? CustomInteger8 { get; set; }
+        /// <summary>The customInteger9 property</summary>
+        public int? CustomInteger9 { get; set; }
         /// <summary>The customSocialUrl1 property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -41,6 +65,46 @@ namespace Prdb.Sdk.Generated.Models
 #else
         public string CustomSocialUrl3 { get; set; }
 #endif
+        /// <summary>The customString1 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString1 { get; set; }
+#nullable restore
+#else
+        public string CustomString1 { get; set; }
+#endif
+        /// <summary>The customString2 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString2 { get; set; }
+#nullable restore
+#else
+        public string CustomString2 { get; set; }
+#endif
+        /// <summary>The customString3 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString3 { get; set; }
+#nullable restore
+#else
+        public string CustomString3 { get; set; }
+#endif
+        /// <summary>The customString4 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString4 { get; set; }
+#nullable restore
+#else
+        public string CustomString4 { get; set; }
+#endif
+        /// <summary>The customString5 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString5 { get; set; }
+#nullable restore
+#else
+        public string CustomString5 { get; set; }
+#endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -49,6 +113,24 @@ namespace Prdb.Sdk.Generated.Models
 #else
         public string Description { get; set; }
 #endif
+        /// <summary>The externalId1 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExternalId1 { get; set; }
+#nullable restore
+#else
+        public string ExternalId1 { get; set; }
+#endif
+        /// <summary>The externalId2 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExternalId2 { get; set; }
+#nullable restore
+#else
+        public string ExternalId2 { get; set; }
+#endif
+        /// <summary>The genderId property</summary>
+        public int? GenderId { get; set; }
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -72,6 +154,14 @@ namespace Prdb.Sdk.Generated.Models
 #nullable restore
 #else
         public string Portrait { get; set; }
+#endif
+        /// <summary>The websiteUrl property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? WebsiteUrl { get; set; }
+#nullable restore
+#else
+        public string WebsiteUrl { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Prdb.Sdk.Generated.Models.PacanidoPerson"/> and sets the default values.
@@ -99,13 +189,34 @@ namespace Prdb.Sdk.Generated.Models
             return new Dictionary<string, Action<IParseNode>>
             {
                 { "birthDate", n => { BirthDate = n.GetDateValue(); } },
+                { "countryId", n => { CountryId = n.GetIntValue(); } },
+                { "customInteger1", n => { CustomInteger1 = n.GetIntValue(); } },
+                { "customInteger10", n => { CustomInteger10 = n.GetIntValue(); } },
+                { "customInteger11", n => { CustomInteger11 = n.GetIntValue(); } },
+                { "customInteger2", n => { CustomInteger2 = n.GetIntValue(); } },
+                { "customInteger3", n => { CustomInteger3 = n.GetIntValue(); } },
+                { "customInteger4", n => { CustomInteger4 = n.GetIntValue(); } },
+                { "customInteger5", n => { CustomInteger5 = n.GetIntValue(); } },
+                { "customInteger6", n => { CustomInteger6 = n.GetIntValue(); } },
+                { "customInteger7", n => { CustomInteger7 = n.GetIntValue(); } },
+                { "customInteger8", n => { CustomInteger8 = n.GetIntValue(); } },
+                { "customInteger9", n => { CustomInteger9 = n.GetIntValue(); } },
                 { "customSocialUrl1", n => { CustomSocialUrl1 = n.GetStringValue(); } },
                 { "customSocialUrl2", n => { CustomSocialUrl2 = n.GetStringValue(); } },
                 { "customSocialUrl3", n => { CustomSocialUrl3 = n.GetStringValue(); } },
+                { "customString1", n => { CustomString1 = n.GetStringValue(); } },
+                { "customString2", n => { CustomString2 = n.GetStringValue(); } },
+                { "customString3", n => { CustomString3 = n.GetStringValue(); } },
+                { "customString4", n => { CustomString4 = n.GetStringValue(); } },
+                { "customString5", n => { CustomString5 = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "externalId1", n => { ExternalId1 = n.GetStringValue(); } },
+                { "externalId2", n => { ExternalId2 = n.GetStringValue(); } },
+                { "genderId", n => { GenderId = n.GetIntValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "portrait", n => { Portrait = n.GetStringValue(); } },
+                { "websiteUrl", n => { WebsiteUrl = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -116,13 +227,34 @@ namespace Prdb.Sdk.Generated.Models
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteDateValue("birthDate", BirthDate);
+            writer.WriteIntValue("countryId", CountryId);
+            writer.WriteIntValue("customInteger1", CustomInteger1);
+            writer.WriteIntValue("customInteger10", CustomInteger10);
+            writer.WriteIntValue("customInteger11", CustomInteger11);
+            writer.WriteIntValue("customInteger2", CustomInteger2);
+            writer.WriteIntValue("customInteger3", CustomInteger3);
+            writer.WriteIntValue("customInteger4", CustomInteger4);
+            writer.WriteIntValue("customInteger5", CustomInteger5);
+            writer.WriteIntValue("customInteger6", CustomInteger6);
+            writer.WriteIntValue("customInteger7", CustomInteger7);
+            writer.WriteIntValue("customInteger8", CustomInteger8);
+            writer.WriteIntValue("customInteger9", CustomInteger9);
             writer.WriteStringValue("customSocialUrl1", CustomSocialUrl1);
             writer.WriteStringValue("customSocialUrl2", CustomSocialUrl2);
             writer.WriteStringValue("customSocialUrl3", CustomSocialUrl3);
+            writer.WriteStringValue("customString1", CustomString1);
+            writer.WriteStringValue("customString2", CustomString2);
+            writer.WriteStringValue("customString3", CustomString3);
+            writer.WriteStringValue("customString4", CustomString4);
+            writer.WriteStringValue("customString5", CustomString5);
             writer.WriteStringValue("description", Description);
+            writer.WriteStringValue("externalId1", ExternalId1);
+            writer.WriteStringValue("externalId2", ExternalId2);
+            writer.WriteIntValue("genderId", GenderId);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("portrait", Portrait);
+            writer.WriteStringValue("websiteUrl", WebsiteUrl);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

@@ -17,10 +17,18 @@ namespace Prdb.Sdk.Generated.Models
         /// <summary>The hashes property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public global::Prdb.Sdk.Generated.Models.PacanidoHashes? Hashes { get; set; }
+        public global::Prdb.Sdk.Generated.Models.PacanidoVersionHashes? Hashes { get; set; }
 #nullable restore
 #else
-        public global::Prdb.Sdk.Generated.Models.PacanidoHashes Hashes { get; set; }
+        public global::Prdb.Sdk.Generated.Models.PacanidoVersionHashes Hashes { get; set; }
+#endif
+        /// <summary>The id property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Id { get; set; }
+#nullable restore
+#else
+        public string Id { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Prdb.Sdk.Generated.Models.PacanidoVersion"/> and sets the default values.
@@ -47,7 +55,8 @@ namespace Prdb.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
-                { "hashes", n => { Hashes = n.GetObjectValue<global::Prdb.Sdk.Generated.Models.PacanidoHashes>(global::Prdb.Sdk.Generated.Models.PacanidoHashes.CreateFromDiscriminatorValue); } },
+                { "hashes", n => { Hashes = n.GetObjectValue<global::Prdb.Sdk.Generated.Models.PacanidoVersionHashes>(global::Prdb.Sdk.Generated.Models.PacanidoVersionHashes.CreateFromDiscriminatorValue); } },
+                { "id", n => { Id = n.GetStringValue(); } },
             };
         }
         /// <summary>
@@ -57,7 +66,8 @@ namespace Prdb.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
-            writer.WriteObjectValue<global::Prdb.Sdk.Generated.Models.PacanidoHashes>("hashes", Hashes);
+            writer.WriteObjectValue<global::Prdb.Sdk.Generated.Models.PacanidoVersionHashes>("hashes", Hashes);
+            writer.WriteStringValue("id", Id);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

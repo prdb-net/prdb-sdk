@@ -32,6 +32,22 @@ namespace Prdb.Sdk.Generated.Models
 #else
         public List<string> Capabilities { get; set; }
 #endif
+        /// <summary>The collections property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? Collections { get; set; }
+#nullable restore
+#else
+        public List<string> Collections { get; set; }
+#endif
+        /// <summary>The filters property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_filters? Filters { get; set; }
+#nullable restore
+#else
+        public global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_filters Filters { get; set; }
+#endif
         /// <summary>The hashAlgorithms property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -50,6 +66,14 @@ namespace Prdb.Sdk.Generated.Models
 #else
         public string Name { get; set; }
 #endif
+        /// <summary>The profileRevisions property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_profileRevisions? ProfileRevisions { get; set; }
+#nullable restore
+#else
+        public global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_profileRevisions ProfileRevisions { get; set; }
+#endif
         /// <summary>The profiles property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -57,6 +81,14 @@ namespace Prdb.Sdk.Generated.Models
 #nullable restore
 #else
         public List<string> Profiles { get; set; }
+#endif
+        /// <summary>The syncCollections property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? SyncCollections { get; set; }
+#nullable restore
+#else
+        public List<string> SyncCollections { get; set; }
 #endif
         /// <summary>
         /// Instantiates a new <see cref="global::Prdb.Sdk.Generated.Models.PacanidoCapabilities"/> and sets the default values.
@@ -86,10 +118,14 @@ namespace Prdb.Sdk.Generated.Models
                 { "apiVersion", n => { ApiVersion = n.GetStringValue(); } },
                 { "authentication", n => { Authentication = n.GetEnumValue<global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_authentication>(); } },
                 { "capabilities", n => { Capabilities = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "collections", n => { Collections = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "filters", n => { Filters = n.GetObjectValue<global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_filters>(global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_filters.CreateFromDiscriminatorValue); } },
                 { "hashAlgorithms", n => { HashAlgorithms = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "maxBatchSize", n => { MaxBatchSize = n.GetIntValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
+                { "profileRevisions", n => { ProfileRevisions = n.GetObjectValue<global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_profileRevisions>(global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_profileRevisions.CreateFromDiscriminatorValue); } },
                 { "profiles", n => { Profiles = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
+                { "syncCollections", n => { SyncCollections = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
             };
         }
         /// <summary>
@@ -102,10 +138,14 @@ namespace Prdb.Sdk.Generated.Models
             writer.WriteStringValue("apiVersion", ApiVersion);
             writer.WriteEnumValue<global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_authentication>("authentication", Authentication);
             writer.WriteCollectionOfPrimitiveValues<string>("capabilities", Capabilities);
+            writer.WriteCollectionOfPrimitiveValues<string>("collections", Collections);
+            writer.WriteObjectValue<global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_filters>("filters", Filters);
             writer.WriteCollectionOfPrimitiveValues<string>("hashAlgorithms", HashAlgorithms);
             writer.WriteIntValue("maxBatchSize", MaxBatchSize);
             writer.WriteStringValue("name", Name);
+            writer.WriteObjectValue<global::Prdb.Sdk.Generated.Models.PacanidoCapabilities_profileRevisions>("profileRevisions", ProfileRevisions);
             writer.WriteCollectionOfPrimitiveValues<string>("profiles", Profiles);
+            writer.WriteCollectionOfPrimitiveValues<string>("syncCollections", SyncCollections);
             writer.WriteAdditionalData(AdditionalData);
         }
     }

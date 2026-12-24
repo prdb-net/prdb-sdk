@@ -21,6 +21,11 @@ func (m *V1RequestBuilder) Artwork()(*V1ArtworkRequestBuilder) {
 func (m *V1RequestBuilder) Capabilities()(*V1CapabilitiesRequestBuilder) {
     return NewV1CapabilitiesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }
+// Catalog the catalog property
+// returns a *V1CatalogRequestBuilder when successful
+func (m *V1RequestBuilder) Catalog()(*V1CatalogRequestBuilder) {
+    return NewV1CatalogRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
 // NewV1RequestBuilderInternal instantiates a new V1RequestBuilder and sets the default values.
 func NewV1RequestBuilderInternal(pathParameters map[string]string, requestAdapter i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestAdapter)(*V1RequestBuilder) {
     m := &V1RequestBuilder{
@@ -38,4 +43,19 @@ func NewV1RequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee263371cb1c9
 // returns a *V1LookupRequestBuilder when successful
 func (m *V1RequestBuilder) Lookup()(*V1LookupRequestBuilder) {
     return NewV1LookupRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+// Search the search property
+// returns a *V1SearchRequestBuilder when successful
+func (m *V1RequestBuilder) Search()(*V1SearchRequestBuilder) {
+    return NewV1SearchRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+// Sync the sync property
+// returns a *V1SyncRequestBuilder when successful
+func (m *V1RequestBuilder) Sync()(*V1SyncRequestBuilder) {
+    return NewV1SyncRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
+// Video the video property
+// returns a *V1VideoRequestBuilder when successful
+func (m *V1RequestBuilder) Video()(*V1VideoRequestBuilder) {
+    return NewV1VideoRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
 }

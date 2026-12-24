@@ -5,7 +5,7 @@ from kiota_abstractions.serialization import AdditionalDataHolder, Parsable, Par
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
-    from .pacanido_hashes import PacanidoHashes
+    from .pacanido_version_hashes import PacanidoVersionHashes
 
 @dataclass
 class PacanidoVersion(AdditionalDataHolder, Parsable):
@@ -13,7 +13,9 @@ class PacanidoVersion(AdditionalDataHolder, Parsable):
     additional_data: dict[str, Any] = field(default_factory=dict)
 
     # The hashes property
-    hashes: Optional[PacanidoHashes] = None
+    hashes: Optional[PacanidoVersionHashes] = None
+    # The id property
+    id: Optional[str] = None
     
     @staticmethod
     def create_from_discriminator_value(parse_node: ParseNode) -> PacanidoVersion:
@@ -31,12 +33,13 @@ class PacanidoVersion(AdditionalDataHolder, Parsable):
         The deserialization information for the current model
         Returns: dict[str, Callable[[ParseNode], None]]
         """
-        from .pacanido_hashes import PacanidoHashes
+        from .pacanido_version_hashes import PacanidoVersionHashes
 
-        from .pacanido_hashes import PacanidoHashes
+        from .pacanido_version_hashes import PacanidoVersionHashes
 
         fields: dict[str, Callable[[Any], None]] = {
-            "hashes": lambda n : setattr(self, 'hashes', n.get_object_value(PacanidoHashes)),
+            "hashes": lambda n : setattr(self, 'hashes', n.get_object_value(PacanidoVersionHashes)),
+            "id": lambda n : setattr(self, 'id', n.get_str_value()),
         }
         return fields
     
@@ -49,6 +52,7 @@ class PacanidoVersion(AdditionalDataHolder, Parsable):
         if writer is None:
             raise TypeError("writer cannot be null.")
         writer.write_object_value("hashes", self.hashes)
+        writer.write_str_value("id", self.id)
         writer.write_additional_data_value(self.additional_data)
     
 

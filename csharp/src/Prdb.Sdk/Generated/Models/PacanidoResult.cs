@@ -24,7 +24,7 @@ namespace Prdb.Sdk.Generated.Models
 #else
         public global::Prdb.Sdk.Generated.Models.PacanidoMatch Match { get; set; }
 #endif
-        /// <summary>Allowed values: match, missing.</summary>
+        /// <summary>Allowed values: match, missing, error.</summary>
         public global::Prdb.Sdk.Generated.Models.PacanidoResult_status? Status { get; set; }
         /// <summary>
         /// Instantiates a new <see cref="global::Prdb.Sdk.Generated.Models.PacanidoResult"/> and sets the default values.
