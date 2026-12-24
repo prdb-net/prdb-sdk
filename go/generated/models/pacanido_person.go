@@ -12,20 +12,62 @@ type PacanidoPerson struct {
     additionalData map[string]any
     // The birthDate property
     birthDate *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly
+    // The countryId property
+    countryId *int32
+    // The customInteger1 property
+    customInteger1 *int32
+    // The customInteger10 property
+    customInteger10 *int32
+    // The customInteger11 property
+    customInteger11 *int32
+    // The customInteger2 property
+    customInteger2 *int32
+    // The customInteger3 property
+    customInteger3 *int32
+    // The customInteger4 property
+    customInteger4 *int32
+    // The customInteger5 property
+    customInteger5 *int32
+    // The customInteger6 property
+    customInteger6 *int32
+    // The customInteger7 property
+    customInteger7 *int32
+    // The customInteger8 property
+    customInteger8 *int32
+    // The customInteger9 property
+    customInteger9 *int32
     // The customSocialUrl1 property
     customSocialUrl1 *string
     // The customSocialUrl2 property
     customSocialUrl2 *string
     // The customSocialUrl3 property
     customSocialUrl3 *string
+    // The customString1 property
+    customString1 *string
+    // The customString2 property
+    customString2 *string
+    // The customString3 property
+    customString3 *string
+    // The customString4 property
+    customString4 *string
+    // The customString5 property
+    customString5 *string
     // The description property
     description *string
+    // The externalId1 property
+    externalId1 *string
+    // The externalId2 property
+    externalId2 *string
+    // The genderId property
+    genderId *int32
     // The id property
     id *string
     // The name property
     name *string
     // The portrait property
     portrait *string
+    // The websiteUrl property
+    websiteUrl *string
 }
 // NewPacanidoPerson instantiates a new PacanidoPerson and sets the default values.
 func NewPacanidoPerson()(*PacanidoPerson) {
@@ -49,6 +91,66 @@ func (m *PacanidoPerson) GetAdditionalData()(map[string]any) {
 func (m *PacanidoPerson) GetBirthDate()(*i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly) {
     return m.birthDate
 }
+// GetCountryId gets the countryId property value. The countryId property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCountryId()(*int32) {
+    return m.countryId
+}
+// GetCustomInteger1 gets the customInteger1 property value. The customInteger1 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger1()(*int32) {
+    return m.customInteger1
+}
+// GetCustomInteger10 gets the customInteger10 property value. The customInteger10 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger10()(*int32) {
+    return m.customInteger10
+}
+// GetCustomInteger11 gets the customInteger11 property value. The customInteger11 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger11()(*int32) {
+    return m.customInteger11
+}
+// GetCustomInteger2 gets the customInteger2 property value. The customInteger2 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger2()(*int32) {
+    return m.customInteger2
+}
+// GetCustomInteger3 gets the customInteger3 property value. The customInteger3 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger3()(*int32) {
+    return m.customInteger3
+}
+// GetCustomInteger4 gets the customInteger4 property value. The customInteger4 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger4()(*int32) {
+    return m.customInteger4
+}
+// GetCustomInteger5 gets the customInteger5 property value. The customInteger5 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger5()(*int32) {
+    return m.customInteger5
+}
+// GetCustomInteger6 gets the customInteger6 property value. The customInteger6 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger6()(*int32) {
+    return m.customInteger6
+}
+// GetCustomInteger7 gets the customInteger7 property value. The customInteger7 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger7()(*int32) {
+    return m.customInteger7
+}
+// GetCustomInteger8 gets the customInteger8 property value. The customInteger8 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger8()(*int32) {
+    return m.customInteger8
+}
+// GetCustomInteger9 gets the customInteger9 property value. The customInteger9 property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetCustomInteger9()(*int32) {
+    return m.customInteger9
+}
 // GetCustomSocialUrl1 gets the customSocialUrl1 property value. The customSocialUrl1 property
 // returns a *string when successful
 func (m *PacanidoPerson) GetCustomSocialUrl1()(*string) {
@@ -64,10 +166,45 @@ func (m *PacanidoPerson) GetCustomSocialUrl2()(*string) {
 func (m *PacanidoPerson) GetCustomSocialUrl3()(*string) {
     return m.customSocialUrl3
 }
+// GetCustomString1 gets the customString1 property value. The customString1 property
+// returns a *string when successful
+func (m *PacanidoPerson) GetCustomString1()(*string) {
+    return m.customString1
+}
+// GetCustomString2 gets the customString2 property value. The customString2 property
+// returns a *string when successful
+func (m *PacanidoPerson) GetCustomString2()(*string) {
+    return m.customString2
+}
+// GetCustomString3 gets the customString3 property value. The customString3 property
+// returns a *string when successful
+func (m *PacanidoPerson) GetCustomString3()(*string) {
+    return m.customString3
+}
+// GetCustomString4 gets the customString4 property value. The customString4 property
+// returns a *string when successful
+func (m *PacanidoPerson) GetCustomString4()(*string) {
+    return m.customString4
+}
+// GetCustomString5 gets the customString5 property value. The customString5 property
+// returns a *string when successful
+func (m *PacanidoPerson) GetCustomString5()(*string) {
+    return m.customString5
+}
 // GetDescription gets the description property value. The description property
 // returns a *string when successful
 func (m *PacanidoPerson) GetDescription()(*string) {
     return m.description
+}
+// GetExternalId1 gets the externalId1 property value. The externalId1 property
+// returns a *string when successful
+func (m *PacanidoPerson) GetExternalId1()(*string) {
+    return m.externalId1
+}
+// GetExternalId2 gets the externalId2 property value. The externalId2 property
+// returns a *string when successful
+func (m *PacanidoPerson) GetExternalId2()(*string) {
+    return m.externalId2
 }
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
@@ -80,6 +217,126 @@ func (m *PacanidoPerson) GetFieldDeserializers()(map[string]func(i878a80d2330e89
         }
         if val != nil {
             m.SetBirthDate(val)
+        }
+        return nil
+    }
+    res["countryId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCountryId(val)
+        }
+        return nil
+    }
+    res["customInteger1"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger1(val)
+        }
+        return nil
+    }
+    res["customInteger10"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger10(val)
+        }
+        return nil
+    }
+    res["customInteger11"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger11(val)
+        }
+        return nil
+    }
+    res["customInteger2"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger2(val)
+        }
+        return nil
+    }
+    res["customInteger3"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger3(val)
+        }
+        return nil
+    }
+    res["customInteger4"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger4(val)
+        }
+        return nil
+    }
+    res["customInteger5"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger5(val)
+        }
+        return nil
+    }
+    res["customInteger6"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger6(val)
+        }
+        return nil
+    }
+    res["customInteger7"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger7(val)
+        }
+        return nil
+    }
+    res["customInteger8"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger8(val)
+        }
+        return nil
+    }
+    res["customInteger9"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomInteger9(val)
         }
         return nil
     }
@@ -113,6 +370,56 @@ func (m *PacanidoPerson) GetFieldDeserializers()(map[string]func(i878a80d2330e89
         }
         return nil
     }
+    res["customString1"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString1(val)
+        }
+        return nil
+    }
+    res["customString2"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString2(val)
+        }
+        return nil
+    }
+    res["customString3"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString3(val)
+        }
+        return nil
+    }
+    res["customString4"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString4(val)
+        }
+        return nil
+    }
+    res["customString5"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString5(val)
+        }
+        return nil
+    }
     res["description"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -120,6 +427,36 @@ func (m *PacanidoPerson) GetFieldDeserializers()(map[string]func(i878a80d2330e89
         }
         if val != nil {
             m.SetDescription(val)
+        }
+        return nil
+    }
+    res["externalId1"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetExternalId1(val)
+        }
+        return nil
+    }
+    res["externalId2"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetExternalId2(val)
+        }
+        return nil
+    }
+    res["genderId"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetInt32Value()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetGenderId(val)
         }
         return nil
     }
@@ -153,7 +490,22 @@ func (m *PacanidoPerson) GetFieldDeserializers()(map[string]func(i878a80d2330e89
         }
         return nil
     }
+    res["websiteUrl"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetWebsiteUrl(val)
+        }
+        return nil
+    }
     return res
+}
+// GetGenderId gets the genderId property value. The genderId property
+// returns a *int32 when successful
+func (m *PacanidoPerson) GetGenderId()(*int32) {
+    return m.genderId
 }
 // GetId gets the id property value. The id property
 // returns a *string when successful
@@ -170,10 +522,87 @@ func (m *PacanidoPerson) GetName()(*string) {
 func (m *PacanidoPerson) GetPortrait()(*string) {
     return m.portrait
 }
+// GetWebsiteUrl gets the websiteUrl property value. The websiteUrl property
+// returns a *string when successful
+func (m *PacanidoPerson) GetWebsiteUrl()(*string) {
+    return m.websiteUrl
+}
 // Serialize serializes information the current object
 func (m *PacanidoPerson) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
     {
         err := writer.WriteDateOnlyValue("birthDate", m.GetBirthDate())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("countryId", m.GetCountryId())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger1", m.GetCustomInteger1())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger10", m.GetCustomInteger10())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger11", m.GetCustomInteger11())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger2", m.GetCustomInteger2())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger3", m.GetCustomInteger3())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger4", m.GetCustomInteger4())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger5", m.GetCustomInteger5())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger6", m.GetCustomInteger6())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger7", m.GetCustomInteger7())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger8", m.GetCustomInteger8())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("customInteger9", m.GetCustomInteger9())
         if err != nil {
             return err
         }
@@ -197,7 +626,55 @@ func (m *PacanidoPerson) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
         }
     }
     {
+        err := writer.WriteStringValue("customString1", m.GetCustomString1())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString2", m.GetCustomString2())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString3", m.GetCustomString3())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString4", m.GetCustomString4())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString5", m.GetCustomString5())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteStringValue("description", m.GetDescription())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("externalId1", m.GetExternalId1())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("externalId2", m.GetExternalId2())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteInt32Value("genderId", m.GetGenderId())
         if err != nil {
             return err
         }
@@ -221,6 +698,12 @@ func (m *PacanidoPerson) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
         }
     }
     {
+        err := writer.WriteStringValue("websiteUrl", m.GetWebsiteUrl())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteAdditionalData(m.GetAdditionalData())
         if err != nil {
             return err
@@ -236,6 +719,54 @@ func (m *PacanidoPerson) SetAdditionalData(value map[string]any)() {
 func (m *PacanidoPerson) SetBirthDate(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)() {
     m.birthDate = value
 }
+// SetCountryId sets the countryId property value. The countryId property
+func (m *PacanidoPerson) SetCountryId(value *int32)() {
+    m.countryId = value
+}
+// SetCustomInteger1 sets the customInteger1 property value. The customInteger1 property
+func (m *PacanidoPerson) SetCustomInteger1(value *int32)() {
+    m.customInteger1 = value
+}
+// SetCustomInteger10 sets the customInteger10 property value. The customInteger10 property
+func (m *PacanidoPerson) SetCustomInteger10(value *int32)() {
+    m.customInteger10 = value
+}
+// SetCustomInteger11 sets the customInteger11 property value. The customInteger11 property
+func (m *PacanidoPerson) SetCustomInteger11(value *int32)() {
+    m.customInteger11 = value
+}
+// SetCustomInteger2 sets the customInteger2 property value. The customInteger2 property
+func (m *PacanidoPerson) SetCustomInteger2(value *int32)() {
+    m.customInteger2 = value
+}
+// SetCustomInteger3 sets the customInteger3 property value. The customInteger3 property
+func (m *PacanidoPerson) SetCustomInteger3(value *int32)() {
+    m.customInteger3 = value
+}
+// SetCustomInteger4 sets the customInteger4 property value. The customInteger4 property
+func (m *PacanidoPerson) SetCustomInteger4(value *int32)() {
+    m.customInteger4 = value
+}
+// SetCustomInteger5 sets the customInteger5 property value. The customInteger5 property
+func (m *PacanidoPerson) SetCustomInteger5(value *int32)() {
+    m.customInteger5 = value
+}
+// SetCustomInteger6 sets the customInteger6 property value. The customInteger6 property
+func (m *PacanidoPerson) SetCustomInteger6(value *int32)() {
+    m.customInteger6 = value
+}
+// SetCustomInteger7 sets the customInteger7 property value. The customInteger7 property
+func (m *PacanidoPerson) SetCustomInteger7(value *int32)() {
+    m.customInteger7 = value
+}
+// SetCustomInteger8 sets the customInteger8 property value. The customInteger8 property
+func (m *PacanidoPerson) SetCustomInteger8(value *int32)() {
+    m.customInteger8 = value
+}
+// SetCustomInteger9 sets the customInteger9 property value. The customInteger9 property
+func (m *PacanidoPerson) SetCustomInteger9(value *int32)() {
+    m.customInteger9 = value
+}
 // SetCustomSocialUrl1 sets the customSocialUrl1 property value. The customSocialUrl1 property
 func (m *PacanidoPerson) SetCustomSocialUrl1(value *string)() {
     m.customSocialUrl1 = value
@@ -248,9 +779,41 @@ func (m *PacanidoPerson) SetCustomSocialUrl2(value *string)() {
 func (m *PacanidoPerson) SetCustomSocialUrl3(value *string)() {
     m.customSocialUrl3 = value
 }
+// SetCustomString1 sets the customString1 property value. The customString1 property
+func (m *PacanidoPerson) SetCustomString1(value *string)() {
+    m.customString1 = value
+}
+// SetCustomString2 sets the customString2 property value. The customString2 property
+func (m *PacanidoPerson) SetCustomString2(value *string)() {
+    m.customString2 = value
+}
+// SetCustomString3 sets the customString3 property value. The customString3 property
+func (m *PacanidoPerson) SetCustomString3(value *string)() {
+    m.customString3 = value
+}
+// SetCustomString4 sets the customString4 property value. The customString4 property
+func (m *PacanidoPerson) SetCustomString4(value *string)() {
+    m.customString4 = value
+}
+// SetCustomString5 sets the customString5 property value. The customString5 property
+func (m *PacanidoPerson) SetCustomString5(value *string)() {
+    m.customString5 = value
+}
 // SetDescription sets the description property value. The description property
 func (m *PacanidoPerson) SetDescription(value *string)() {
     m.description = value
+}
+// SetExternalId1 sets the externalId1 property value. The externalId1 property
+func (m *PacanidoPerson) SetExternalId1(value *string)() {
+    m.externalId1 = value
+}
+// SetExternalId2 sets the externalId2 property value. The externalId2 property
+func (m *PacanidoPerson) SetExternalId2(value *string)() {
+    m.externalId2 = value
+}
+// SetGenderId sets the genderId property value. The genderId property
+func (m *PacanidoPerson) SetGenderId(value *int32)() {
+    m.genderId = value
 }
 // SetId sets the id property value. The id property
 func (m *PacanidoPerson) SetId(value *string)() {
@@ -264,23 +827,69 @@ func (m *PacanidoPerson) SetName(value *string)() {
 func (m *PacanidoPerson) SetPortrait(value *string)() {
     m.portrait = value
 }
+// SetWebsiteUrl sets the websiteUrl property value. The websiteUrl property
+func (m *PacanidoPerson) SetWebsiteUrl(value *string)() {
+    m.websiteUrl = value
+}
 type PacanidoPersonable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
     GetBirthDate()(*i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)
+    GetCountryId()(*int32)
+    GetCustomInteger1()(*int32)
+    GetCustomInteger10()(*int32)
+    GetCustomInteger11()(*int32)
+    GetCustomInteger2()(*int32)
+    GetCustomInteger3()(*int32)
+    GetCustomInteger4()(*int32)
+    GetCustomInteger5()(*int32)
+    GetCustomInteger6()(*int32)
+    GetCustomInteger7()(*int32)
+    GetCustomInteger8()(*int32)
+    GetCustomInteger9()(*int32)
     GetCustomSocialUrl1()(*string)
     GetCustomSocialUrl2()(*string)
     GetCustomSocialUrl3()(*string)
+    GetCustomString1()(*string)
+    GetCustomString2()(*string)
+    GetCustomString3()(*string)
+    GetCustomString4()(*string)
+    GetCustomString5()(*string)
     GetDescription()(*string)
+    GetExternalId1()(*string)
+    GetExternalId2()(*string)
+    GetGenderId()(*int32)
     GetId()(*string)
     GetName()(*string)
     GetPortrait()(*string)
+    GetWebsiteUrl()(*string)
     SetBirthDate(value *i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.DateOnly)()
+    SetCountryId(value *int32)()
+    SetCustomInteger1(value *int32)()
+    SetCustomInteger10(value *int32)()
+    SetCustomInteger11(value *int32)()
+    SetCustomInteger2(value *int32)()
+    SetCustomInteger3(value *int32)()
+    SetCustomInteger4(value *int32)()
+    SetCustomInteger5(value *int32)()
+    SetCustomInteger6(value *int32)()
+    SetCustomInteger7(value *int32)()
+    SetCustomInteger8(value *int32)()
+    SetCustomInteger9(value *int32)()
     SetCustomSocialUrl1(value *string)()
     SetCustomSocialUrl2(value *string)()
     SetCustomSocialUrl3(value *string)()
+    SetCustomString1(value *string)()
+    SetCustomString2(value *string)()
+    SetCustomString3(value *string)()
+    SetCustomString4(value *string)()
+    SetCustomString5(value *string)()
     SetDescription(value *string)()
+    SetExternalId1(value *string)()
+    SetExternalId2(value *string)()
+    SetGenderId(value *int32)()
     SetId(value *string)()
     SetName(value *string)()
     SetPortrait(value *string)()
+    SetWebsiteUrl(value *string)()
 }

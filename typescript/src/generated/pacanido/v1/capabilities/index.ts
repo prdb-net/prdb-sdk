@@ -11,7 +11,7 @@ import { type BaseRequestBuilder, type Parsable, type ParsableFactory, type Requ
  */
 export interface CapabilitiesRequestBuilder extends BaseRequestBuilder<CapabilitiesRequestBuilder> {
     /**
-     * Discovers supported operations and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
+     * Discovers supported operations, filters and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {Promise<PacanidoCapabilities>}
      * @throws {ProblemDetails} error when the service returns a 401 status code
@@ -21,7 +21,7 @@ export interface CapabilitiesRequestBuilder extends BaseRequestBuilder<Capabilit
      */
      get(requestConfiguration?: RequestConfiguration<object> | undefined) : Promise<PacanidoCapabilities | undefined>;
     /**
-     * Discovers supported operations and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
+     * Discovers supported operations, filters and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
      * @param requestConfiguration Configuration for the request such as headers, query parameters, and middleware options.
      * @returns {RequestInformation}
      */

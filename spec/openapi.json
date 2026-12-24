@@ -2,7 +2,7 @@
   "openapi": "3.0.4",
   "info": {
     "title": "prdb Public API",
-    "description": "Read and write access to the prdb catalogue: videos, actors, sites, scene pre-database\nreleases, file hashes and the per-user lists built on top of them.\n\nUse a PRDB API key for every request except the health probe. Send it as\n`Authorization: Bearer <key>` under `/pacanido/v1/` and in `X-Api-Key` elsewhere. API access is part of the paid subscription tiers; requests are rate limited per\naccount and `GET /rate-limit` reports the remaining budget.\n\nEvery authenticated endpoint can answer `403` when the account has no subscription tier that\nincludes API access, `429` when the hourly or monthly budget is spent, and `503` while rate\nlimiting itself is unavailable. The API serves no content it cannot meter, so treat `503`\nas retryable rather than as a permission problem.\n\nEndpoints named `/{resource}/changes` are delta feeds: they return the current state of\nrows changed since a cursor, including deletion tombstones, rather than a full history of\nevery mutation. `/videos/changes` and `/sites/changes` support a full baseline with\n`since=0001-01-01T00:00:00Z` and include edits to nested catalog content. Their deletion\ntombstones are retained indefinitely (at least 90 days); a consumer older than any future\nfinite retention window must rebuild its baseline. Pass both fields of `nextCursor` back\nverbatim. When a page is empty, persist `serverTimeUtc` as `since` and clear `sinceId`.\n\nEvery feed reads two minutes behind the server clock: a row is returned once its\n`updatedAtUtc` is at least that old, and `serverTimeUtc` is the server clock minus that\ndelay. A writer stamps a row before it commits it, so a feed that read up to the present\ncould hand out a cursor beyond a row that is not visible yet; the delay keeps such a row\nahead of every cursor as long as it commits within two minutes of its timestamp. Changes\ntherefore reach a consumer up to two minutes later than they are made.\n\n### Media metadata\n\nA file's technical profile — duration, container, bit rate, video and audio codec,\nresolution, frame rate and channel count — is submitted by the clients that probed the\nfile, aggregated per file, and returned on every filehash payload. Each field is\nindependently optional: a client may report the duration and withhold the frame rate, and\na field nobody has reported is `null` rather than zero.\n\nTwo properties of it are easy to get wrong when consuming or re-deriving them:\n\n- **`frameRate` is a rational as measured, never a decimal.** `24000/1001`, not `23.976`.\n  Rounding merges rates that are not the same one, and for a variable-rate file the value\n  is a per-file average whose large denominator is the only sign it is not a constant\n  rate. Treat a large denominator as \"variable\" rather than as a rate.\n- **`width` and `height` are as stored and are not ordered.** Portrait video is ordinary,\n  so the larger of the two is not \"the resolution\" and a quality label derived from it is\n  wrong for a substantial share of real files.\n\nOn a video, `durationMs` is the **consensus** across the files known for it: a median, not\nan average, because durations differ legitimately between cuts, re-encodes and trailers,\nand one short outlier would move an average off the value the real files agree on. It\ncomes with `durationSpreadMs` — the median absolute deviation, where a large value means\nseveral versions are in circulation — and `durationFileCount`, without which the spread\ncannot be read. All three are `null` until enough independent submitters have reported a\nduration. `durationSeconds` is a different statement: the catalogue duration a source or an\nadministrator gives for the video, which the files need not match. Neither is derived from\nthe other.\n\nResolution, codec and bit rate deliberately have no video-level value. Their aggregate is\nthe distribution in `qualityOverview`, which counts a video's files per resolution and per\ncodec — \"known in 1080p and 2160p\" is a true statement where a single resolution on the\nvideo would be a guess.\n\n### Perceptual hashes\n\nEvery endpoint that accepts a `pHash` expects a 64-bit perceptual hash as 16 hexadecimal\ncharacters, in either case; values are stored and returned uppercase. There is one\nprocedure for computing it — the one Stash uses — and a value produced any other way is\nnot comparable with the rest of the column, which nothing in the value itself reveals.\n\nSample 25 frames across the middle 90% of the runtime, one per timestamp, with the seek\nplaced **before** the input:\n`ffmpeg -loglevel error -y -ss <t> -i <file> -frames:v 1 -vf scale=160:-2 -c:v bmp -f rawvideo -`.\nAssemble them left to right and top to bottom into a 5x5 montage, scale that to 64x64 with\n`github.com/nfnt/resize`'s bilinear filter — whose support scales with the downscale\nfactor, so it is not four-neighbour interpolation and no other library substitutes for it\n— convert to luminance with 0.299/0.587/0.114, apply an unscaled DCT-II, and keep the\ntop-left 8x8 block row-major. Set the bit for every coefficient strictly above\n`goimagehash`'s `MedianOfPixels` threshold, most significant bit first, keeping the DC\ncoefficient. `0000000000000000` is a valid hash, not an error code.\n\n`pHash` values are matched for **equality**. Hamming-distance matching is not implemented.\n\nThe summary above is not enough to implement from, and it is not meant to be. The\nnormative specification — the exact resampler arithmetic, the threshold's quickselect\n(which is not a median), the DCT divisor tables, and test vectors at three levels — is\npublished at <https://github.com/prdb-net/prdb-sdk/blob/main/docs/video-hashing.md>, with\nthe vectors as data at\n<https://github.com/prdb-net/prdb-sdk/blob/main/docs/video-hashing-vectors.json>.\n\nFor .NET there is an implementation of it, the `Prdb.Hashing` package, which also computes\nthe `osHash`.",
+    "description": "Read and write access to the prdb catalogue: videos, actors, sites, scene pre-database\nreleases, file hashes and the per-user lists built on top of them.\n\nUse a PRDB API key for every request except the health probe. Send it as\n`Authorization: Bearer <key>` under both Pacanido v1 base paths and in `X-Api-Key` elsewhere. API access is part of the paid subscription tiers; requests are rate limited per\naccount and `GET /rate-limit` reports the remaining budget.\n\nEvery authenticated endpoint can answer `403` when the account has no subscription tier that\nincludes API access, `429` when the hourly or monthly budget is spent, and `503` while rate\nlimiting itself is unavailable. The API serves no content it cannot meter, so treat `503`\nas retryable rather than as a permission problem.\n\nEndpoints named `/{resource}/changes` are delta feeds: they return the current state of\nrows changed since a cursor, including deletion tombstones, rather than a full history of\nevery mutation. `/videos/changes` and `/sites/changes` support a full baseline with\n`since=0001-01-01T00:00:00Z` and include edits to nested catalog content. Their deletion\ntombstones are retained indefinitely (at least 90 days); a consumer older than any future\nfinite retention window must rebuild its baseline. Pass both fields of `nextCursor` back\nverbatim. When a page is empty, persist `serverTimeUtc` as `since` and clear `sinceId`.\n\nEvery feed reads two minutes behind the server clock: a row is returned once its\n`updatedAtUtc` is at least that old, and `serverTimeUtc` is the server clock minus that\ndelay. A writer stamps a row before it commits it, so a feed that read up to the present\ncould hand out a cursor beyond a row that is not visible yet; the delay keeps such a row\nahead of every cursor as long as it commits within two minutes of its timestamp. Changes\ntherefore reach a consumer up to two minutes later than they are made.\n\n### Media metadata\n\nA file's technical profile — duration, container, bit rate, video and audio codec,\nresolution, frame rate and channel count — is submitted by the clients that probed the\nfile, aggregated per file, and returned on every filehash payload. Each field is\nindependently optional: a client may report the duration and withhold the frame rate, and\na field nobody has reported is `null` rather than zero.\n\nTwo properties of it are easy to get wrong when consuming or re-deriving them:\n\n- **`frameRate` is a rational as measured, never a decimal.** `24000/1001`, not `23.976`.\n  Rounding merges rates that are not the same one, and for a variable-rate file the value\n  is a per-file average whose large denominator is the only sign it is not a constant\n  rate. Treat a large denominator as \"variable\" rather than as a rate.\n- **`width` and `height` are as stored and are not ordered.** Portrait video is ordinary,\n  so the larger of the two is not \"the resolution\" and a quality label derived from it is\n  wrong for a substantial share of real files.\n\nOn a video, `durationMs` is the **consensus** across the files known for it: a median, not\nan average, because durations differ legitimately between cuts, re-encodes and trailers,\nand one short outlier would move an average off the value the real files agree on. It\ncomes with `durationSpreadMs` — the median absolute deviation, where a large value means\nseveral versions are in circulation — and `durationFileCount`, without which the spread\ncannot be read. All three are `null` until enough independent submitters have reported a\nduration. `durationSeconds` is a different statement: the catalogue duration a source or an\nadministrator gives for the video, which the files need not match. Neither is derived from\nthe other.\n\nResolution, codec and bit rate deliberately have no video-level value. Their aggregate is\nthe distribution in `qualityOverview`, which counts a video's files per resolution and per\ncodec — \"known in 1080p and 2160p\" is a true statement where a single resolution on the\nvideo would be a guess.\n\n### Perceptual hashes\n\nEvery endpoint that accepts a `pHash` expects a 64-bit perceptual hash as 16 hexadecimal\ncharacters, in either case; values are stored and returned uppercase. There is one\nprocedure for computing it — the one Stash uses — and a value produced any other way is\nnot comparable with the rest of the column, which nothing in the value itself reveals.\n\nSample 25 frames across the middle 90% of the runtime, one per timestamp, with the seek\nplaced **before** the input:\n`ffmpeg -loglevel error -y -ss <t> -i <file> -frames:v 1 -vf scale=160:-2 -c:v bmp -f rawvideo -`.\nAssemble them left to right and top to bottom into a 5x5 montage, scale that to 64x64 with\n`github.com/nfnt/resize`'s bilinear filter — whose support scales with the downscale\nfactor, so it is not four-neighbour interpolation and no other library substitutes for it\n— convert to luminance with 0.299/0.587/0.114, apply an unscaled DCT-II, and keep the\ntop-left 8x8 block row-major. Set the bit for every coefficient strictly above\n`goimagehash`'s `MedianOfPixels` threshold, most significant bit first, keeping the DC\ncoefficient. `0000000000000000` is a valid hash, not an error code.\n\n`pHash` values are matched for **equality**. Hamming-distance matching is not implemented.\n\nThe summary above is not enough to implement from, and it is not meant to be. The\nnormative specification — the exact resampler arithmetic, the threshold's quickselect\n(which is not a median), the DCT divisor tables, and test vectors at three levels — is\npublished at <https://github.com/prdb-net/prdb-sdk/blob/main/docs/video-hashing.md>, with\nthe vectors as data at\n<https://github.com/prdb-net/prdb-sdk/blob/main/docs/video-hashing-vectors.json>.\n\nFor .NET there is an implementation of it, the `Prdb.Hashing` package, which also computes\nthe `osHash`.",
     "license": {
       "name": "Proprietary",
       "url": "https://prdb.net"
@@ -1999,7 +1999,7 @@
           "Videos"
         ],
         "summary": "Identify files against the catalogue",
-        "description": "Identifies up to 200 local files in one request and returns one result per file, mapped back by the client-assigned ref and in input order. Each file walks an identification ladder and the first rung that matches wins: MD5, OS hash, perceptual hash (compared for equality), a stored file name, the file name without its extension as a scene release title, and finally the site read out of the file name. A pHash must be computed exactly as described under Perceptual hashes in the API description; a value from any other procedure skips that rung silently rather than failing, so send none if in doubt. matchedBy names the rung and confidence says how far the result can be trusted, so a client can decide which files it may file automatically and which it must show to a person. When a rung matches several videos equally well, the server does not guess: videoId is null, confidence is ambiguous and every candidate is listed. A file that matches nothing is a result with confidence none, not an error. Set includeVideoDetails to receive the full video document per matched file; it is off by default because 200 full documents is a large response. Opt in with includeFreshness=true to receive opaque expiring freshnessToken handles for later /videos/identify/validate calls, bound to the account and complete input tuple. Proofs cover Identification including negative and Site-only answers, not Video detail freshness; changing evidence or the matching algorithm invalidates them. A proof may be absent when concurrent changes prevent validation. The whole request counts as one request against the rate limit. Full filenames and hashes are not stored. Opt-in freshness stores only an expiring tuple digest and private dependency revisions. Requires API key authentication.",
+        "description": "Identifies up to 200 local files in one request and returns one result per file, mapped back by the client-assigned ref and in input order. Each file walks an identification ladder and the first rung that matches wins: MD5, OS hash, perceptual hash (compared for equality), a stored file name, the file name without its extension as a scene release title, and finally the site read out of the file name, together with the release date and the title words or actor names the name carries. A name is a strong match when site and release date are the video's and at least two significant title words agree (all of them when the title has fewer), or the full name of a credited actor who is on no other video of that site and day; weaker agreement is probable. A pHash must be computed exactly as described under Perceptual hashes in the API description; a value from any other procedure skips that rung silently rather than failing, so send none if in doubt. matchedBy names the rung and confidence says how far the result can be trusted, so a client can decide which files it may file automatically and which it must show to a person. When a rung matches several videos equally well, the server does not guess: videoId is null, confidence is ambiguous and every candidate is listed. A file that matches nothing is a result with confidence none, not an error. Set includeVideoDetails to receive the full video document per matched file; it is off by default because 200 full documents is a large response. Opt in with includeFreshness=true to receive opaque expiring freshnessToken handles for later /videos/identify/validate calls, bound to the account and complete input tuple. Proofs cover Identification including negative and Site-only answers, not Video detail freshness; changing evidence or the matching algorithm invalidates them. A proof may be absent when concurrent changes prevent validation. The whole request counts as one request against the rate limit. Full filenames and hashes are not stored. Opt-in freshness stores only an expiring tuple digest and private dependency revisions. Requires API key authentication.",
         "operationId": "IdentifyVideos",
         "requestBody": {
           "content": {
@@ -6943,6 +6943,133 @@
         ]
       }
     },
+    "/pacanido/profiles/net.prdb/v1/lookup": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Identify one file by OSHash",
+        "description": "Send a lowercase OSHash. Returns one version with the submitted hash. Unknown and ambiguous files return 404.",
+        "operationId": "LookupPacanidoVideoWithProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoLookup"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoLookup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoMatch"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
     "/pacanido/v1/lookup/batch": {
       "post": {
         "tags": [
@@ -7060,14 +7187,1229 @@
         ]
       }
     },
+    "/pacanido/profiles/net.prdb/v1/lookup/batch": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Identify a batch of files by OSHash",
+        "description": "Send 1–50 files with distinct integer IDs from 0 to 99. Each ID receives a match or missing result. A batch counts as one request.",
+        "operationId": "LookupPacanidoVideosWithProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoBatchLookup"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoBatchLookup"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoBatchResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/v1/catalog": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Browse a Pacanido collection",
+        "description": "Request 1–100 records. For videos, filter by publishedFrom and/or publishedTo (inclusive yyyy-MM-dd) without a query. Repeat the collection and filters with each cursor.",
+        "operationId": "BrowsePacanidoCatalog",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoCatalog"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoCatalog"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoPage"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/profiles/net.prdb/v1/catalog": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Browse a Pacanido collection",
+        "description": "Request 1–100 records. For videos, filter by publishedFrom and/or publishedTo (inclusive yyyy-MM-dd) without a query. Repeat the collection and filters with each cursor.",
+        "operationId": "BrowsePacanidoCatalogWithProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoCatalog"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoCatalog"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoPage"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/v1/search": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Search a Pacanido collection",
+        "description": "Match names, aliases, titles and release names. For videos, optionally narrow results by publishedFrom and/or publishedTo (inclusive yyyy-MM-dd). Repeat the query, collection and filters with each cursor.",
+        "operationId": "SearchPacanidoCatalog",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoSearch"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoSearch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoPage"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/profiles/net.prdb/v1/search": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Search a Pacanido collection",
+        "description": "Match names, aliases, titles and release names. For videos, optionally narrow results by publishedFrom and/or publishedTo (inclusive yyyy-MM-dd). Repeat the query, collection and filters with each cursor.",
+        "operationId": "SearchPacanidoCatalogWithProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoSearch"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoSearch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoPage"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/v1/sync": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Synchronize a Pacanido collection",
+        "description": "Omit cursor for a snapshot. Continue with nextCursor until checkpoint, then use that checkpoint for changes. Restart on 410. Retry a cold publication on 503.",
+        "operationId": "SyncPacanidoCollection",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoSync"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoSync"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoSyncPage"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/profiles/net.prdb/v1/sync": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Synchronize a Pacanido collection",
+        "description": "Omit cursor for a snapshot. Continue with nextCursor until checkpoint, then use that checkpoint for changes. Restart on 410. Retry a cold publication on 503.",
+        "operationId": "SyncPacanidoCollectionWithProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoSync"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoSync"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoSyncPage"
+                }
+              }
+            }
+          },
+          "410": {
+            "description": "Gone",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/v1/video": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Fetch a complete Pacanido video by ID",
+        "description": "Send only the ID from hashIndex. Verify all returned versions and hashes against the local index before importing.",
+        "operationId": "FetchPacanidoVideo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoFetch"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoFetch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoDocument"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/profiles/net.prdb/v1/video": {
+      "post": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Fetch a complete Pacanido video by ID",
+        "description": "Send only the ID from hashIndex. Verify all returned versions and hashes against the local index before importing.",
+        "operationId": "FetchPacanidoVideoWithProfile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoFetch"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PacanidoFetch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Payload Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoDocument"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
     "/pacanido/v1/capabilities": {
       "get": {
         "tags": [
           "Pacanido"
         ],
         "summary": "Verify the Pacanido connection",
-        "description": "Discovers supported operations and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.",
+        "description": "Discovers supported operations, filters and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.",
         "operationId": "GetPacanidoCapabilities",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PacanidoCapabilities"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error",
+            "content": {
+              "application/json": { }
+            }
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/profiles/net.prdb/v1/capabilities": {
+      "get": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Verify the Pacanido connection",
+        "description": "Discovers supported operations, filters and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.",
+        "operationId": "GetPacanidoCapabilitiesWithProfile",
         "responses": {
           "200": {
             "description": "OK",
@@ -7150,6 +8492,135 @@
         "summary": "Fetch a preview image or portrait",
         "description": "Use an opaque preview path or portrait ID from a lookup. Returns image bytes up to 16 MiB. Missing or unavailable artwork returns 404.",
         "operationId": "GetPacanidoArtwork",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "image/jpeg": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stream"
+                }
+              },
+              "image/png": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stream"
+                }
+              },
+              "image/webp": {
+                "schema": {
+                  "$ref": "#/components/schemas/Stream"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Internal Server Error"
+          },
+          "403": {
+            "description": "Forbidden. The account has no subscription tier that includes API access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests. The hourly or monthly quota is spent; carries a `Retry-After` header with the number of seconds to wait.",
+            "headers": {
+              "Retry-After": {
+                "description": "Seconds to wait before retrying.",
+                "schema": {
+                  "type": "integer",
+                  "format": "int32"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable. Rate limit enforcement is unavailable, so the request was refused rather than served unmetered. Temporary.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "PacanidoBearer": [ ]
+          }
+        ]
+      }
+    },
+    "/pacanido/profiles/net.prdb/v1/artwork/{id}": {
+      "get": {
+        "tags": [
+          "Pacanido"
+        ],
+        "summary": "Fetch a preview image or portrait",
+        "description": "Use an opaque preview path or portrait ID from a lookup. Returns image bytes up to 16 MiB. Missing or unavailable artwork returns 404.",
+        "operationId": "GetPacanidoArtworkWithProfile",
         "parameters": [
           {
             "name": "id",
@@ -12573,6 +14044,9 @@
           "authentication",
           "profiles",
           "capabilities",
+          "collections",
+          "filters",
+          "syncCollections",
           "hashAlgorithms",
           "maxBatchSize"
         ],
@@ -12604,6 +14078,35 @@
               "type": "string"
             }
           },
+          "profileRevisions": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          },
+          "collections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "filters": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "syncCollections": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
           "hashAlgorithms": {
             "type": "array",
             "items": {
@@ -12613,6 +14116,43 @@
           "maxBatchSize": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "PacanidoCatalog": {
+        "required": [
+          "collection",
+          "limit"
+        ],
+        "type": "object",
+        "properties": {
+          "collection": {
+            "pattern": "^(people|studios|videos|tags|categories|sources)$",
+            "enum": [
+              "people",
+              "studios",
+              "videos",
+              "tags",
+              "categories",
+              "sources"
+            ],
+            "type": "string",
+            "description": "Allowed values: people, studios, videos, tags, categories, sources."
+          },
+          "filters": {
+            "$ref": "#/components/schemas/PacanidoVideoFilters"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "cursor": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string",
+            "nullable": true
           }
         }
       },
@@ -12655,6 +14195,8 @@
           "tags",
           "associatedIds",
           "previewImages",
+          "sources",
+          "categories",
           "schemaVersion"
         ],
         "type": "object",
@@ -12704,6 +14246,27 @@
               "$ref": "#/components/schemas/PacanidoPreview"
             }
           },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PacanidoSource"
+            }
+          },
+          "categories": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PacanidoTag"
+            }
+          },
+          "profileId": {
+            "type": "string",
+            "nullable": true
+          },
+          "profileRevision": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
           "schemaVersion": {
             "pattern": "^(1)$",
             "enum": [
@@ -12711,6 +14274,18 @@
             ],
             "type": "string",
             "description": "Allowed values: 1."
+          }
+        }
+      },
+      "PacanidoFetch": {
+        "required": [
+          "id"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "maxLength": 200,
+            "type": "string"
           }
         }
       },
@@ -12757,6 +14332,23 @@
           }
         }
       },
+      "PacanidoPage": {
+        "required": [
+          "items",
+          "nextCursor"
+        ],
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array"
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "description": "Items follow the selected collection. Videos are complete documents with version IDs."
+      },
       "PacanidoPerson": {
         "required": [
           "id",
@@ -12794,6 +14386,103 @@
           "customSocialUrl3": {
             "type": "string",
             "nullable": true
+          },
+          "websiteUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "externalId1": {
+            "type": "string",
+            "nullable": true
+          },
+          "externalId2": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString1": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString2": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString3": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString4": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString5": {
+            "type": "string",
+            "nullable": true
+          },
+          "genderId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "countryId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger1": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger2": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger3": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger4": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger5": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger6": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger7": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger8": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger9": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger10": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "customInteger11": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           }
         }
       },
@@ -12824,13 +14513,14 @@
             "format": "int32"
           },
           "status": {
-            "pattern": "^(match|missing)$",
+            "pattern": "^(match|missing|error)$",
             "enum": [
               "match",
-              "missing"
+              "missing",
+              "error"
             ],
             "type": "string",
-            "description": "Allowed values: match, missing."
+            "description": "Allowed values: match, missing, error."
           },
           "match": {
             "allOf": [
@@ -12839,6 +14529,67 @@
               }
             ],
             "nullable": true
+          }
+        }
+      },
+      "PacanidoSearch": {
+        "required": [
+          "query",
+          "collection",
+          "limit"
+        ],
+        "type": "object",
+        "properties": {
+          "query": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "collection": {
+            "pattern": "^(people|studios|videos|tags|categories|sources)$",
+            "enum": [
+              "people",
+              "studios",
+              "videos",
+              "tags",
+              "categories",
+              "sources"
+            ],
+            "type": "string",
+            "description": "Allowed values: people, studios, videos, tags, categories, sources."
+          },
+          "filters": {
+            "$ref": "#/components/schemas/PacanidoVideoFilters"
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "cursor": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PacanidoSource": {
+        "required": [
+          "id",
+          "name",
+          "websiteUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "websiteUrl": {
+            "type": "string"
           }
         }
       },
@@ -12858,8 +14609,114 @@
           "websiteUrl": {
             "type": "string",
             "nullable": true
+          },
+          "externalId1": {
+            "type": "string",
+            "nullable": true
+          },
+          "externalId2": {
+            "type": "string",
+            "nullable": true
+          },
+          "handle": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString1": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString2": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString3": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString4": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString5": {
+            "type": "string",
+            "nullable": true
           }
         }
+      },
+      "PacanidoSync": {
+        "required": [
+          "collection",
+          "limit"
+        ],
+        "type": "object",
+        "properties": {
+          "collection": {
+            "pattern": "^(people|studios|videos|tags|categories|sources|hashIndex)$",
+            "enum": [
+              "people",
+              "studios",
+              "videos",
+              "tags",
+              "categories",
+              "sources",
+              "hashIndex"
+            ],
+            "type": "string",
+            "description": "Allowed values: people, studios, videos, tags, categories, sources, hashIndex."
+          },
+          "limit": {
+            "maximum": 100,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
+          },
+          "cursor": {
+            "maxLength": 1024,
+            "minLength": 1,
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PacanidoSyncPage": {
+        "required": [
+          "mode",
+          "items",
+          "deleted",
+          "nextCursor",
+          "checkpoint"
+        ],
+        "type": "object",
+        "properties": {
+          "mode": {
+            "pattern": "^(snapshot|changes)$",
+            "enum": [
+              "snapshot",
+              "changes"
+            ],
+            "type": "string",
+            "description": "Allowed values: snapshot, changes."
+          },
+          "items": {
+            "type": "array"
+          },
+          "deleted": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          },
+          "checkpoint": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "description": "Complete replacements and removed IDs. hashIndex contains only ID and versions."
       },
       "PacanidoTag": {
         "required": [
@@ -12883,7 +14740,28 @@
         "type": "object",
         "properties": {
           "hashes": {
-            "$ref": "#/components/schemas/PacanidoHashes"
+            "$ref": "#/components/schemas/PacanidoVersionHashes"
+          },
+          "id": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "PacanidoVersionHashes": {
+        "required": [
+          "oshash"
+        ],
+        "type": "object",
+        "properties": {
+          "sha256": {
+            "pattern": "^[0-9a-f]{64}$",
+            "type": "string",
+            "nullable": true
+          },
+          "oshash": {
+            "pattern": "^[0-9a-f]{16}$",
+            "type": "string"
           }
         }
       },
@@ -12891,7 +14769,8 @@
         "required": [
           "id",
           "title",
-          "sourceUrl"
+          "sourceUrl",
+          "sourceId"
         ],
         "type": "object",
         "properties": {
@@ -12916,8 +14795,56 @@
           "primaryPreviewImageId": {
             "type": "string",
             "nullable": true
+          },
+          "sourceId": {
+            "type": "string"
+          },
+          "externalId1": {
+            "type": "string",
+            "nullable": true
+          },
+          "externalId2": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString1": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString2": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString3": {
+            "type": "string",
+            "nullable": true
+          },
+          "customString4": {
+            "type": "string",
+            "nullable": true
+          },
+          "customInteger1": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
           }
         }
+      },
+      "PacanidoVideoFilters": {
+        "minProperties": 1,
+        "type": "object",
+        "properties": {
+          "publishedFrom": {
+            "type": "string",
+            "format": "date"
+          },
+          "publishedTo": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Filter videos by release date (yyyy-MM-dd). Supply one or both inclusive bounds. Equal dates select a single day."
       },
       "PlatformDto": {
         "required": [
@@ -16408,7 +18335,7 @@
     },
     {
       "name": "Pacanido",
-      "description": "Metadata Source API v1. Add https://api.prdb.net/pacanido/ as a remote lookup source and enter your PRDB API key."
+      "description": "Metadata Source API v1. Use https://api.prdb.net/pacanido/ for any library or https://api.prdb.net/pacanido/profiles/net.prdb/ with the profile from https://api.prdb.net/pacanido/profiles/net.prdb.json. Both support remote lookup, search and local sync."
     },
     {
       "name": "Health",

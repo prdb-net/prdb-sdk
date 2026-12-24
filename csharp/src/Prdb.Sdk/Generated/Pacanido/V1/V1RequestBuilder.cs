@@ -4,7 +4,11 @@ using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
 using Prdb.Sdk.Generated.Pacanido.V1.Artwork;
 using Prdb.Sdk.Generated.Pacanido.V1.Capabilities;
+using Prdb.Sdk.Generated.Pacanido.V1.Catalog;
 using Prdb.Sdk.Generated.Pacanido.V1.Lookup;
+using Prdb.Sdk.Generated.Pacanido.V1.Search;
+using Prdb.Sdk.Generated.Pacanido.V1.Sync;
+using Prdb.Sdk.Generated.Pacanido.V1.Video;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
@@ -27,10 +31,30 @@ namespace Prdb.Sdk.Generated.Pacanido.V1
         {
             get => new global::Prdb.Sdk.Generated.Pacanido.V1.Capabilities.CapabilitiesRequestBuilder(PathParameters, RequestAdapter);
         }
+        /// <summary>The catalog property</summary>
+        public global::Prdb.Sdk.Generated.Pacanido.V1.Catalog.CatalogRequestBuilder Catalog
+        {
+            get => new global::Prdb.Sdk.Generated.Pacanido.V1.Catalog.CatalogRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The lookup property</summary>
         public global::Prdb.Sdk.Generated.Pacanido.V1.Lookup.LookupRequestBuilder Lookup
         {
             get => new global::Prdb.Sdk.Generated.Pacanido.V1.Lookup.LookupRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The search property</summary>
+        public global::Prdb.Sdk.Generated.Pacanido.V1.Search.SearchRequestBuilder Search
+        {
+            get => new global::Prdb.Sdk.Generated.Pacanido.V1.Search.SearchRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The sync property</summary>
+        public global::Prdb.Sdk.Generated.Pacanido.V1.Sync.SyncRequestBuilder Sync
+        {
+            get => new global::Prdb.Sdk.Generated.Pacanido.V1.Sync.SyncRequestBuilder(PathParameters, RequestAdapter);
+        }
+        /// <summary>The video property</summary>
+        public global::Prdb.Sdk.Generated.Pacanido.V1.Video.VideoRequestBuilder Video
+        {
+            get => new global::Prdb.Sdk.Generated.Pacanido.V1.Video.VideoRequestBuilder(PathParameters, RequestAdapter);
         }
         /// <summary>
         /// Instantiates a new <see cref="global::Prdb.Sdk.Generated.Pacanido.V1.V1RequestBuilder"/> and sets the default values.

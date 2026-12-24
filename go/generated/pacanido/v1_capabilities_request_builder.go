@@ -26,7 +26,7 @@ func NewV1CapabilitiesRequestBuilder(rawUrl string, requestAdapter i2ae4187f7dae
     urlParams["request-raw-url"] = rawUrl
     return NewV1CapabilitiesRequestBuilderInternal(urlParams, requestAdapter)
 }
-// Get discovers supported operations and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
+// Get discovers supported operations, filters and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
 // returns a PacanidoCapabilitiesable when successful
 // returns a ProblemDetails error when the service returns a 401 status code
 // returns a ProblemDetails error when the service returns a 403 status code
@@ -52,7 +52,7 @@ func (m *V1CapabilitiesRequestBuilder) Get(ctx context.Context, requestConfigura
     }
     return res.(ibd6e645a776717494d1d5787141076f1557418587bd7a4afc54fef213b93abb9.PacanidoCapabilitiesable), nil
 }
-// ToGetRequestInformation discovers supported operations and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
+// ToGetRequestInformation discovers supported operations, filters and hashes for remote lookup. Requires a PRDB API key as a bearer token even on the first request.
 // returns a *RequestInformation when successful
 func (m *V1CapabilitiesRequestBuilder) ToGetRequestInformation(ctx context.Context, requestConfiguration *i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestConfiguration[i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.DefaultQueryParameters])(*i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.RequestInformation, error) {
     requestInfo := i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.NewRequestInformationWithMethodAndUrlTemplateAndPathParameters(i2ae4187f7daee263371cb1c977df639813ab50ffa529013b7437480d1ec0158f.GET, m.BaseRequestBuilder.UrlTemplate, m.BaseRequestBuilder.PathParameters)

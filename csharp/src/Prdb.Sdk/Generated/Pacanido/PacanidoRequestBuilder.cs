@@ -2,6 +2,7 @@
 #pragma warning disable CS0618
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions;
+using Prdb.Sdk.Generated.Pacanido.Profiles;
 using Prdb.Sdk.Generated.Pacanido.V1;
 using System.Collections.Generic;
 using System.IO;
@@ -15,6 +16,11 @@ namespace Prdb.Sdk.Generated.Pacanido
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class PacanidoRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The profiles property</summary>
+        public global::Prdb.Sdk.Generated.Pacanido.Profiles.ProfilesRequestBuilder Profiles
+        {
+            get => new global::Prdb.Sdk.Generated.Pacanido.Profiles.ProfilesRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>The v1 property</summary>
         public global::Prdb.Sdk.Generated.Pacanido.V1.V1RequestBuilder V1
         {

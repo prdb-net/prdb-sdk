@@ -10,6 +10,22 @@ import (
 type PacanidoStudio struct {
     // Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additionalData map[string]any
+    // The customString1 property
+    customString1 *string
+    // The customString2 property
+    customString2 *string
+    // The customString3 property
+    customString3 *string
+    // The customString4 property
+    customString4 *string
+    // The customString5 property
+    customString5 *string
+    // The externalId1 property
+    externalId1 *string
+    // The externalId2 property
+    externalId2 *string
+    // The handle property
+    handle *string
     // The id property
     id *string
     // The name property
@@ -34,10 +50,125 @@ func CreatePacanidoStudioFromDiscriminatorValue(parseNode i878a80d2330e89d268963
 func (m *PacanidoStudio) GetAdditionalData()(map[string]any) {
     return m.additionalData
 }
+// GetCustomString1 gets the customString1 property value. The customString1 property
+// returns a *string when successful
+func (m *PacanidoStudio) GetCustomString1()(*string) {
+    return m.customString1
+}
+// GetCustomString2 gets the customString2 property value. The customString2 property
+// returns a *string when successful
+func (m *PacanidoStudio) GetCustomString2()(*string) {
+    return m.customString2
+}
+// GetCustomString3 gets the customString3 property value. The customString3 property
+// returns a *string when successful
+func (m *PacanidoStudio) GetCustomString3()(*string) {
+    return m.customString3
+}
+// GetCustomString4 gets the customString4 property value. The customString4 property
+// returns a *string when successful
+func (m *PacanidoStudio) GetCustomString4()(*string) {
+    return m.customString4
+}
+// GetCustomString5 gets the customString5 property value. The customString5 property
+// returns a *string when successful
+func (m *PacanidoStudio) GetCustomString5()(*string) {
+    return m.customString5
+}
+// GetExternalId1 gets the externalId1 property value. The externalId1 property
+// returns a *string when successful
+func (m *PacanidoStudio) GetExternalId1()(*string) {
+    return m.externalId1
+}
+// GetExternalId2 gets the externalId2 property value. The externalId2 property
+// returns a *string when successful
+func (m *PacanidoStudio) GetExternalId2()(*string) {
+    return m.externalId2
+}
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
 func (m *PacanidoStudio) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
     res := make(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error))
+    res["customString1"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString1(val)
+        }
+        return nil
+    }
+    res["customString2"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString2(val)
+        }
+        return nil
+    }
+    res["customString3"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString3(val)
+        }
+        return nil
+    }
+    res["customString4"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString4(val)
+        }
+        return nil
+    }
+    res["customString5"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetCustomString5(val)
+        }
+        return nil
+    }
+    res["externalId1"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetExternalId1(val)
+        }
+        return nil
+    }
+    res["externalId2"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetExternalId2(val)
+        }
+        return nil
+    }
+    res["handle"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetHandle(val)
+        }
+        return nil
+    }
     res["id"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
         val, err := n.GetStringValue()
         if err != nil {
@@ -70,6 +201,11 @@ func (m *PacanidoStudio) GetFieldDeserializers()(map[string]func(i878a80d2330e89
     }
     return res
 }
+// GetHandle gets the handle property value. The handle property
+// returns a *string when successful
+func (m *PacanidoStudio) GetHandle()(*string) {
+    return m.handle
+}
 // GetId gets the id property value. The id property
 // returns a *string when successful
 func (m *PacanidoStudio) GetId()(*string) {
@@ -87,6 +223,54 @@ func (m *PacanidoStudio) GetWebsiteUrl()(*string) {
 }
 // Serialize serializes information the current object
 func (m *PacanidoStudio) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.SerializationWriter)(error) {
+    {
+        err := writer.WriteStringValue("customString1", m.GetCustomString1())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString2", m.GetCustomString2())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString3", m.GetCustomString3())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString4", m.GetCustomString4())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("customString5", m.GetCustomString5())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("externalId1", m.GetExternalId1())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("externalId2", m.GetExternalId2())
+        if err != nil {
+            return err
+        }
+    }
+    {
+        err := writer.WriteStringValue("handle", m.GetHandle())
+        if err != nil {
+            return err
+        }
+    }
     {
         err := writer.WriteStringValue("id", m.GetId())
         if err != nil {
@@ -117,6 +301,38 @@ func (m *PacanidoStudio) Serialize(writer i878a80d2330e89d26896388a3f487eef27b0a
 func (m *PacanidoStudio) SetAdditionalData(value map[string]any)() {
     m.additionalData = value
 }
+// SetCustomString1 sets the customString1 property value. The customString1 property
+func (m *PacanidoStudio) SetCustomString1(value *string)() {
+    m.customString1 = value
+}
+// SetCustomString2 sets the customString2 property value. The customString2 property
+func (m *PacanidoStudio) SetCustomString2(value *string)() {
+    m.customString2 = value
+}
+// SetCustomString3 sets the customString3 property value. The customString3 property
+func (m *PacanidoStudio) SetCustomString3(value *string)() {
+    m.customString3 = value
+}
+// SetCustomString4 sets the customString4 property value. The customString4 property
+func (m *PacanidoStudio) SetCustomString4(value *string)() {
+    m.customString4 = value
+}
+// SetCustomString5 sets the customString5 property value. The customString5 property
+func (m *PacanidoStudio) SetCustomString5(value *string)() {
+    m.customString5 = value
+}
+// SetExternalId1 sets the externalId1 property value. The externalId1 property
+func (m *PacanidoStudio) SetExternalId1(value *string)() {
+    m.externalId1 = value
+}
+// SetExternalId2 sets the externalId2 property value. The externalId2 property
+func (m *PacanidoStudio) SetExternalId2(value *string)() {
+    m.externalId2 = value
+}
+// SetHandle sets the handle property value. The handle property
+func (m *PacanidoStudio) SetHandle(value *string)() {
+    m.handle = value
+}
 // SetId sets the id property value. The id property
 func (m *PacanidoStudio) SetId(value *string)() {
     m.id = value
@@ -132,9 +348,25 @@ func (m *PacanidoStudio) SetWebsiteUrl(value *string)() {
 type PacanidoStudioable interface {
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.AdditionalDataHolder
     i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.Parsable
+    GetCustomString1()(*string)
+    GetCustomString2()(*string)
+    GetCustomString3()(*string)
+    GetCustomString4()(*string)
+    GetCustomString5()(*string)
+    GetExternalId1()(*string)
+    GetExternalId2()(*string)
+    GetHandle()(*string)
     GetId()(*string)
     GetName()(*string)
     GetWebsiteUrl()(*string)
+    SetCustomString1(value *string)()
+    SetCustomString2(value *string)()
+    SetCustomString3(value *string)()
+    SetCustomString4(value *string)()
+    SetCustomString5(value *string)()
+    SetExternalId1(value *string)()
+    SetExternalId2(value *string)()
+    SetHandle(value *string)()
     SetId(value *string)()
     SetName(value *string)()
     SetWebsiteUrl(value *string)()

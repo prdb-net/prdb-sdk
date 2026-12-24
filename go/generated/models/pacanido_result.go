@@ -14,7 +14,7 @@ type PacanidoResult struct {
     id *int32
     // The match property
     match PacanidoMatchable
-    // Allowed values: match, missing.
+    // Allowed values: match, missing, error.
     status *PacanidoResult_status
 }
 // NewPacanidoResult instantiates a new PacanidoResult and sets the default values.
@@ -80,7 +80,7 @@ func (m *PacanidoResult) GetId()(*int32) {
 func (m *PacanidoResult) GetMatch()(PacanidoMatchable) {
     return m.match
 }
-// GetStatus gets the status property value. Allowed values: match, missing.
+// GetStatus gets the status property value. Allowed values: match, missing, error.
 // returns a *PacanidoResult_status when successful
 func (m *PacanidoResult) GetStatus()(*PacanidoResult_status) {
     return m.status
@@ -126,7 +126,7 @@ func (m *PacanidoResult) SetId(value *int32)() {
 func (m *PacanidoResult) SetMatch(value PacanidoMatchable)() {
     m.match = value
 }
-// SetStatus sets the status property value. Allowed values: match, missing.
+// SetStatus sets the status property value. Allowed values: match, missing, error.
 func (m *PacanidoResult) SetStatus(value *PacanidoResult_status)() {
     m.status = value
 }

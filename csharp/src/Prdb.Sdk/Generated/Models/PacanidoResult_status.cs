@@ -3,7 +3,7 @@ using System.Runtime.Serialization;
 using System;
 namespace Prdb.Sdk.Generated.Models
 {
-    /// <summary>Allowed values: match, missing.</summary>
+    /// <summary>Allowed values: match, missing, error.</summary>
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public enum PacanidoResult_status
     {
@@ -14,6 +14,10 @@ namespace Prdb.Sdk.Generated.Models
         [EnumMember(Value = "missing")]
         #pragma warning disable CS1591
         Missing,
+        #pragma warning restore CS1591
+        [EnumMember(Value = "error")]
+        #pragma warning disable CS1591
+        Error,
         #pragma warning restore CS1591
     }
 }

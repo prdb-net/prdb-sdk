@@ -6,6 +6,7 @@ from kiota_abstractions.request_adapter import RequestAdapter
 from typing import Any, Optional, TYPE_CHECKING, Union
 
 if TYPE_CHECKING:
+    from .profiles.profiles_request_builder import ProfilesRequestBuilder
     from .v1.v1_request_builder import V1RequestBuilder
 
 class PacanidoRequestBuilder(BaseRequestBuilder):
@@ -20,6 +21,15 @@ class PacanidoRequestBuilder(BaseRequestBuilder):
         Returns: None
         """
         super().__init__(request_adapter, "{+baseurl}/pacanido", path_parameters)
+    
+    @property
+    def profiles(self) -> ProfilesRequestBuilder:
+        """
+        The profiles property
+        """
+        from .profiles.profiles_request_builder import ProfilesRequestBuilder
+
+        return ProfilesRequestBuilder(self.request_adapter, self.path_parameters)
     
     @property
     def v1(self) -> V1RequestBuilder:

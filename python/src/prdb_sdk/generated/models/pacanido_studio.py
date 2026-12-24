@@ -9,6 +9,22 @@ class PacanidoStudio(AdditionalDataHolder, Parsable):
     # Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.
     additional_data: dict[str, Any] = field(default_factory=dict)
 
+    # The customString1 property
+    custom_string1: Optional[str] = None
+    # The customString2 property
+    custom_string2: Optional[str] = None
+    # The customString3 property
+    custom_string3: Optional[str] = None
+    # The customString4 property
+    custom_string4: Optional[str] = None
+    # The customString5 property
+    custom_string5: Optional[str] = None
+    # The externalId1 property
+    external_id1: Optional[str] = None
+    # The externalId2 property
+    external_id2: Optional[str] = None
+    # The handle property
+    handle: Optional[str] = None
     # The id property
     id: Optional[str] = None
     # The name property
@@ -33,6 +49,14 @@ class PacanidoStudio(AdditionalDataHolder, Parsable):
         Returns: dict[str, Callable[[ParseNode], None]]
         """
         fields: dict[str, Callable[[Any], None]] = {
+            "customString1": lambda n : setattr(self, 'custom_string1', n.get_str_value()),
+            "customString2": lambda n : setattr(self, 'custom_string2', n.get_str_value()),
+            "customString3": lambda n : setattr(self, 'custom_string3', n.get_str_value()),
+            "customString4": lambda n : setattr(self, 'custom_string4', n.get_str_value()),
+            "customString5": lambda n : setattr(self, 'custom_string5', n.get_str_value()),
+            "externalId1": lambda n : setattr(self, 'external_id1', n.get_str_value()),
+            "externalId2": lambda n : setattr(self, 'external_id2', n.get_str_value()),
+            "handle": lambda n : setattr(self, 'handle', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_str_value()),
             "name": lambda n : setattr(self, 'name', n.get_str_value()),
             "websiteUrl": lambda n : setattr(self, 'website_url', n.get_str_value()),
@@ -47,6 +71,14 @@ class PacanidoStudio(AdditionalDataHolder, Parsable):
         """
         if writer is None:
             raise TypeError("writer cannot be null.")
+        writer.write_str_value("customString1", self.custom_string1)
+        writer.write_str_value("customString2", self.custom_string2)
+        writer.write_str_value("customString3", self.custom_string3)
+        writer.write_str_value("customString4", self.custom_string4)
+        writer.write_str_value("customString5", self.custom_string5)
+        writer.write_str_value("externalId1", self.external_id1)
+        writer.write_str_value("externalId2", self.external_id2)
+        writer.write_str_value("handle", self.handle)
         writer.write_str_value("id", self.id)
         writer.write_str_value("name", self.name)
         writer.write_str_value("websiteUrl", self.website_url)

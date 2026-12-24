@@ -17,7 +17,7 @@ class PacanidoResult(AdditionalDataHolder, Parsable):
     id: Optional[int] = None
     # The match property
     match: Optional[PacanidoMatch] = None
-    # Allowed values: match, missing.
+    # Allowed values: match, missing, error.
     status: Optional[PacanidoResult_status] = None
     
     @staticmethod

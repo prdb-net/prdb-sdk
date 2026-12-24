@@ -14,6 +14,70 @@ namespace Prdb.Sdk.Generated.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The customString1 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString1 { get; set; }
+#nullable restore
+#else
+        public string CustomString1 { get; set; }
+#endif
+        /// <summary>The customString2 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString2 { get; set; }
+#nullable restore
+#else
+        public string CustomString2 { get; set; }
+#endif
+        /// <summary>The customString3 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString3 { get; set; }
+#nullable restore
+#else
+        public string CustomString3 { get; set; }
+#endif
+        /// <summary>The customString4 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString4 { get; set; }
+#nullable restore
+#else
+        public string CustomString4 { get; set; }
+#endif
+        /// <summary>The customString5 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString5 { get; set; }
+#nullable restore
+#else
+        public string CustomString5 { get; set; }
+#endif
+        /// <summary>The externalId1 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExternalId1 { get; set; }
+#nullable restore
+#else
+        public string ExternalId1 { get; set; }
+#endif
+        /// <summary>The externalId2 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExternalId2 { get; set; }
+#nullable restore
+#else
+        public string ExternalId2 { get; set; }
+#endif
+        /// <summary>The handle property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Handle { get; set; }
+#nullable restore
+#else
+        public string Handle { get; set; }
+#endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -63,6 +127,14 @@ namespace Prdb.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "customString1", n => { CustomString1 = n.GetStringValue(); } },
+                { "customString2", n => { CustomString2 = n.GetStringValue(); } },
+                { "customString3", n => { CustomString3 = n.GetStringValue(); } },
+                { "customString4", n => { CustomString4 = n.GetStringValue(); } },
+                { "customString5", n => { CustomString5 = n.GetStringValue(); } },
+                { "externalId1", n => { ExternalId1 = n.GetStringValue(); } },
+                { "externalId2", n => { ExternalId2 = n.GetStringValue(); } },
+                { "handle", n => { Handle = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "name", n => { Name = n.GetStringValue(); } },
                 { "websiteUrl", n => { WebsiteUrl = n.GetStringValue(); } },
@@ -75,6 +147,14 @@ namespace Prdb.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteStringValue("customString1", CustomString1);
+            writer.WriteStringValue("customString2", CustomString2);
+            writer.WriteStringValue("customString3", CustomString3);
+            writer.WriteStringValue("customString4", CustomString4);
+            writer.WriteStringValue("customString5", CustomString5);
+            writer.WriteStringValue("externalId1", ExternalId1);
+            writer.WriteStringValue("externalId2", ExternalId2);
+            writer.WriteStringValue("handle", Handle);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("name", Name);
             writer.WriteStringValue("websiteUrl", WebsiteUrl);

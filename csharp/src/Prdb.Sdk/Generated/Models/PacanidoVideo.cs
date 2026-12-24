@@ -15,6 +15,40 @@ namespace Prdb.Sdk.Generated.Models
     {
         /// <summary>Stores additional data not described in the OpenAPI description found when deserializing. Can be used for serialization as well.</summary>
         public IDictionary<string, object> AdditionalData { get; set; }
+        /// <summary>The customInteger1 property</summary>
+        public int? CustomInteger1 { get; set; }
+        /// <summary>The customString1 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString1 { get; set; }
+#nullable restore
+#else
+        public string CustomString1 { get; set; }
+#endif
+        /// <summary>The customString2 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString2 { get; set; }
+#nullable restore
+#else
+        public string CustomString2 { get; set; }
+#endif
+        /// <summary>The customString3 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString3 { get; set; }
+#nullable restore
+#else
+        public string CustomString3 { get; set; }
+#endif
+        /// <summary>The customString4 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? CustomString4 { get; set; }
+#nullable restore
+#else
+        public string CustomString4 { get; set; }
+#endif
         /// <summary>The description property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -22,6 +56,22 @@ namespace Prdb.Sdk.Generated.Models
 #nullable restore
 #else
         public string Description { get; set; }
+#endif
+        /// <summary>The externalId1 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExternalId1 { get; set; }
+#nullable restore
+#else
+        public string ExternalId1 { get; set; }
+#endif
+        /// <summary>The externalId2 property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? ExternalId2 { get; set; }
+#nullable restore
+#else
+        public string ExternalId2 { get; set; }
 #endif
         /// <summary>The id property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -41,6 +91,14 @@ namespace Prdb.Sdk.Generated.Models
 #endif
         /// <summary>The publishedOn property</summary>
         public Date? PublishedOn { get; set; }
+        /// <summary>The sourceId property</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? SourceId { get; set; }
+#nullable restore
+#else
+        public string SourceId { get; set; }
+#endif
         /// <summary>The sourceUrl property</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
@@ -82,10 +140,18 @@ namespace Prdb.Sdk.Generated.Models
         {
             return new Dictionary<string, Action<IParseNode>>
             {
+                { "customInteger1", n => { CustomInteger1 = n.GetIntValue(); } },
+                { "customString1", n => { CustomString1 = n.GetStringValue(); } },
+                { "customString2", n => { CustomString2 = n.GetStringValue(); } },
+                { "customString3", n => { CustomString3 = n.GetStringValue(); } },
+                { "customString4", n => { CustomString4 = n.GetStringValue(); } },
                 { "description", n => { Description = n.GetStringValue(); } },
+                { "externalId1", n => { ExternalId1 = n.GetStringValue(); } },
+                { "externalId2", n => { ExternalId2 = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetStringValue(); } },
                 { "primaryPreviewImageId", n => { PrimaryPreviewImageId = n.GetStringValue(); } },
                 { "publishedOn", n => { PublishedOn = n.GetDateValue(); } },
+                { "sourceId", n => { SourceId = n.GetStringValue(); } },
                 { "sourceUrl", n => { SourceUrl = n.GetStringValue(); } },
                 { "title", n => { Title = n.GetStringValue(); } },
             };
@@ -97,10 +163,18 @@ namespace Prdb.Sdk.Generated.Models
         public virtual void Serialize(ISerializationWriter writer)
         {
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
+            writer.WriteIntValue("customInteger1", CustomInteger1);
+            writer.WriteStringValue("customString1", CustomString1);
+            writer.WriteStringValue("customString2", CustomString2);
+            writer.WriteStringValue("customString3", CustomString3);
+            writer.WriteStringValue("customString4", CustomString4);
             writer.WriteStringValue("description", Description);
+            writer.WriteStringValue("externalId1", ExternalId1);
+            writer.WriteStringValue("externalId2", ExternalId2);
             writer.WriteStringValue("id", Id);
             writer.WriteStringValue("primaryPreviewImageId", PrimaryPreviewImageId);
             writer.WriteDateValue("publishedOn", PublishedOn);
+            writer.WriteStringValue("sourceId", SourceId);
             writer.WriteStringValue("sourceUrl", SourceUrl);
             writer.WriteStringValue("title", Title);
             writer.WriteAdditionalData(AdditionalData);

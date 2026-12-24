@@ -2,16 +2,17 @@
 // Changes may cause incorrect behavior and will be lost if the code is regenerated.
 
 package models
-// Allowed values: match, missing.
+// Allowed values: match, missing, error.
 type PacanidoResult_status int
 
 const (
     MATCH_PACANIDORESULT_STATUS PacanidoResult_status = iota
     MISSING_PACANIDORESULT_STATUS
+    ERROR_PACANIDORESULT_STATUS
 )
 
 func (i PacanidoResult_status) String() string {
-    return []string{"match", "missing"}[i]
+    return []string{"match", "missing", "error"}[i]
 }
 func ParsePacanidoResult_status(v string) (any, error) {
     result := MATCH_PACANIDORESULT_STATUS
@@ -20,6 +21,8 @@ func ParsePacanidoResult_status(v string) (any, error) {
             result = MATCH_PACANIDORESULT_STATUS
         case "missing":
             result = MISSING_PACANIDORESULT_STATUS
+        case "error":
+            result = ERROR_PACANIDORESULT_STATUS
         default:
             return nil, nil
     }

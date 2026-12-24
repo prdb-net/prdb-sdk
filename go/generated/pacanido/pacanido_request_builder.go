@@ -24,6 +24,11 @@ func NewPacanidoRequestBuilder(rawUrl string, requestAdapter i2ae4187f7daee26337
     urlParams["request-raw-url"] = rawUrl
     return NewPacanidoRequestBuilderInternal(urlParams, requestAdapter)
 }
+// Profiles the profiles property
+// returns a *ProfilesRequestBuilder when successful
+func (m *PacanidoRequestBuilder) Profiles()(*ProfilesRequestBuilder) {
+    return NewProfilesRequestBuilderInternal(m.BaseRequestBuilder.PathParameters, m.BaseRequestBuilder.RequestAdapter)
+}
 // V1 the v1 property
 // returns a *V1RequestBuilder when successful
 func (m *PacanidoRequestBuilder) V1()(*V1RequestBuilder) {
