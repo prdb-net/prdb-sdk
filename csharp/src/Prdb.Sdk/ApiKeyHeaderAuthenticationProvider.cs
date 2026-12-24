@@ -11,7 +11,7 @@ internal sealed class ApiKeyHeaderAuthenticationProvider : IAuthenticationProvid
 {
     private readonly string apiKey;
     private readonly AllowedHostsValidator validator;
-    private readonly string pacanidoPrefix;
+    private readonly string[] pacanidoPrefixes;
 
     /// <param name="apiKey">The key to send.</param>
     /// <param name="allowedHost">The only host it may be sent to.</param>
@@ -20,7 +20,8 @@ internal sealed class ApiKeyHeaderAuthenticationProvider : IAuthenticationProvid
     {
         this.apiKey = apiKey;
         validator = new AllowedHostsValidator([allowedHost]);
-        pacanidoPrefix = new Uri(baseUrl).AbsolutePath.TrimEnd('/') + "/pacanido/v1/";
+        var root = new Uri(baseUrl).AbsolutePath.TrimEnd('/');
+        pacanidoPrefixes = [root + "/pacanido/v1/", root + "/pacanido/profiles/net.prdb/v1/"];
     }
 
     /// <exception cref="InvalidOperationException">
@@ -56,7 +57,7 @@ internal sealed class ApiKeyHeaderAuthenticationProvider : IAuthenticationProvid
     }
 
     private (string Name, string Value) Credential(Uri uri) =>
-        uri.AbsolutePath.StartsWith(pacanidoPrefix, StringComparison.Ordinal)
+        Array.Exists(pacanidoPrefixes, prefix => uri.AbsolutePath.StartsWith(prefix, StringComparison.Ordinal))
             ? ("Authorization", $"Bearer {apiKey}")
             : (PrdbClientFactory.ApiKeyHeader, apiKey);
 

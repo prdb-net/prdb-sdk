@@ -12,6 +12,7 @@ from prdb_sdk.generated.models.pacanido_batch_item import PacanidoBatchItem
 from prdb_sdk.generated.models.pacanido_batch_lookup import PacanidoBatchLookup
 from prdb_sdk.generated.models.pacanido_hashes import PacanidoHashes
 from prdb_sdk.generated.models.pacanido_lookup import PacanidoLookup
+from prdb_sdk.generated.models.pacanido_search import PacanidoSearch
 from prdb_sdk.generated.models.problem_details import ProblemDetails
 
 FIXTURE = json.loads((Path(__file__).resolve().parents[2] / "tests/fixtures/pacanido.json").read_text())
@@ -90,6 +91,35 @@ async def test_pacanido_redirects_reselect_credentials_only_on_the_same_origin()
             await client.pacanido.v1.capabilities.get()
 
 
+async def test_pacanido_profile_routes_use_the_bearer_token_and_reselect_it_on_redirects():
+    paths = []
+
+    def respond(request):
+        assert request.url.host == "api.example.test"
+        paths.append(request.url.path)
+        if request.url.path == "/root/health":
+            assert request.headers["X-Api-Key"] == "test-key"
+            assert "Authorization" not in request.headers
+            return httpx.Response(
+                307, headers={"Location": "/root/pacanido/profiles/net.prdb/v1/capabilities"})
+        assert request.headers["Authorization"] == "Bearer test-key"
+        assert "X-Api-Key" not in request.headers
+        if request.url.path.endswith("/capabilities"):
+            return httpx.Response(307, headers={"Location": "https://other.example.test/"})
+        return httpx.Response(200, json={})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
+        client = create_client("test-key", base_url=BASE, http_client=http)
+        await client.pacanido.profiles.net_prdb.v1.search.post(PacanidoSearch(query="example", limit=1))
+        with pytest.raises(CrossOriginRedirectError):
+            await client.health.get()
+    assert paths == [
+        "/root/pacanido/profiles/net.prdb/v1/search",
+        "/root/health",
+        "/root/pacanido/profiles/net.prdb/v1/capabilities",
+    ]
+
+
 async def test_pacanido_credentials_are_bound_to_the_api_host_and_path():
     def respond(request):
         assert "Authorization" not in request.headers
@@ -102,10 +132,13 @@ async def test_pacanido_credentials_are_bound_to_the_api_host_and_path():
     async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as http:
         api = create_client("test-key", base_url=BASE, http_client=http).pacanido.v1
         await api.capabilities.with_url(BASE + "/pacanido/v10/?next=/pacanido/v1/").get()
+        await api.capabilities.with_url(BASE + "/pacanido/profiles/net.prdb/v10/").get()
+        await api.capabilities.with_url(BASE + "/pacanido/profiles/net.prdb.json").get()
         # Older Kiota rejects a foreign host before transport. Newer Kiota
         # sends the request without credentials, like the other SDKs.
-        foreign = "https://other.example.test/root/pacanido/v1/capabilities"
-        try:
-            await api.capabilities.with_url(foreign).get()
-        except ValueError as error:
-            assert foreign in str(error)
+        for path in ("/pacanido/v1/capabilities", "/pacanido/profiles/net.prdb/v1/capabilities"):
+            foreign = "https://other.example.test/root" + path
+            try:
+                await api.capabilities.with_url(foreign).get()
+            except ValueError as error:
+                assert foreign in str(error)

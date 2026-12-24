@@ -326,7 +326,12 @@ export function createClient(options: ClientOptions): PrdbClient {
 	// Older Kiota validates URL.host (with port), newer releases URL.hostname.
 	const base = new URL(baseUrl);
 	const hosts = new Set([host, base.hostname]);
-	const prefix = base.pathname.replace(/\/+$/, "") + "/pacanido/v1/";
+	const root = base.pathname.replace(/\/+$/, "");
+	const prefixes = [`${root}/pacanido/v1/`, `${root}/pacanido/profiles/net.prdb/v1/`];
+	const isPacanido = (url: string) => {
+		const path = new URL(url).pathname;
+		return prefixes.some((prefix) => path.startsWith(prefix));
+	};
 	const rest = new ApiKeyAuthenticationProvider(apiKey, API_KEY_HEADER, ApiKeyLocation.Header, hosts);
 	const pacanido = new ApiKeyAuthenticationProvider(
 		`Bearer ${apiKey}`, "Authorization", ApiKeyLocation.Header, hosts,
@@ -335,12 +340,12 @@ export function createClient(options: ClientOptions): PrdbClient {
 		authenticateRequest(request, context) {
 			request.headers.delete(API_KEY_HEADER);
 			request.headers.delete("Authorization");
-			const provider = new URL(request.URL).pathname.startsWith(prefix) ? pacanido : rest;
+			const provider = isPacanido(request.URL) ? pacanido : rest;
 			return provider.authenticateRequest(request, context);
 		},
 	};
 
-	return buildClient(authProvider, baseUrl, customFetch, retry, prefix);
+	return buildClient(authProvider, baseUrl, customFetch, retry, isPacanido);
 }
 
 /**
@@ -370,13 +375,13 @@ function buildClient(
 	baseUrl: string,
 	customFetch?: FetchLike,
 	retry?: RetryOptions,
-	pacanidoPrefix?: string,
+	isPacanido?: (url: string) => boolean,
 ): PrdbClient {
 	const adapter = new DefaultRequestAdapter(
 		authProvider,
 		undefined,
 		undefined,
-		buildHttpClient(customFetch, retry, pacanidoPrefix),
+		buildHttpClient(customFetch, retry, isPacanido),
 	);
 	adapter.baseUrl = baseUrl.replace(/\/+$/, "");
 
@@ -396,7 +401,7 @@ function buildClient(
 function buildHttpClient(
 	customFetch?: FetchLike,
 	retry?: RetryOptions,
-	pacanidoPrefix?: string,
+	isPacanido?: (url: string) => boolean,
 ): HttpClient {
 	let middlewares: Middleware[] =
 		MiddlewareFactory.getDefaultMiddlewares(customFetch);
@@ -406,9 +411,9 @@ function buildHttpClient(
 			scrubSensitiveHeaders: (headers, original, target) => {
 				refuseCrossOriginRedirect(headers, original, target);
 				// Redirects run below the authentication provider.
-				if (!pacanidoPrefix) return;
+				if (!isPacanido) return;
 				const key = API_KEY_HEADER.toLowerCase();
-				if (new URL(target).pathname.startsWith(pacanidoPrefix)) {
+				if (isPacanido(target)) {
 					if (headers[key]) {
 						headers.authorization = `Bearer ${headers[key]}`;
 						delete headers[key];

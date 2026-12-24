@@ -278,7 +278,11 @@ class _ApiKeyProvider(AuthenticationProvider):
     """Keep Kiota's host check for both forms of the same credential."""
 
     def __init__(self, key: str, host: str, base_url: str) -> None:
-        self._prefix = urlparse(base_url).path.rstrip("/") + "/pacanido/v1/"
+        root = urlparse(base_url).path.rstrip("/")
+        self._prefixes = (
+            root + "/pacanido/v1/",
+            root + "/pacanido/profiles/net.prdb/v1/",
+        )
         self._rest = ApiKeyAuthenticationProvider(
             KeyLocation.Header, key, API_KEY_HEADER, [host]
         )
@@ -296,13 +300,13 @@ class _ApiKeyProvider(AuthenticationProvider):
             raise ValueError("plain http is accepted only for a loopback address")
         request.headers.remove(API_KEY_HEADER)
         request.headers.remove("Authorization")
-        provider = self._pacanido if url.path.startswith(self._prefix) else self._rest
+        provider = self._pacanido if url.path.startswith(self._prefixes) else self._rest
         await provider.authenticate_request(request, additional_authentication_context or {})
 
     def redirect(self, request: httpx.Request, original_url: httpx.URL) -> None:
         _refuse_cross_origin_redirect(request, original_url)
         # Kiota follows redirects below the authentication provider.
-        if request.url.path.startswith(self._prefix):
+        if request.url.path.startswith(self._prefixes):
             if key := request.headers.pop(API_KEY_HEADER, None):
                 request.headers["Authorization"] = f"Bearer {key}"
         elif bearer := request.headers.pop("Authorization", None):
