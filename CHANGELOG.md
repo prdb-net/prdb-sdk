@@ -15,6 +15,34 @@ changed type is, whichever language it landed in.
 
 ## [Unreleased]
 
+## [0.31.0] - 2026-12-24
+
+### Added
+
+- All four SDKs support Pacanido `catalog`, `search`, `sync` and `video`. Use
+  them to browse or search a collection, keep a local copy current and fetch a
+  complete video document.
+- All Pacanido operations are also available under
+  `/pacanido/profiles/net.prdb/v1/`. The SDK sends the key as a bearer token
+  there, as it does under `/pacanido/v1/`.
+- Pacanido documents carry `sources`, `categories`, `profileId` and
+  `profileRevision`. People, studios, videos and capabilities have additional
+  properties, and a version has an `id`.
+
+### Changed
+
+- **`PacanidoVersion.hashes` has the type `PacanidoVersionHashes`** instead of
+  `PacanidoHashes`, and adds an optional `sha256`. Code that names the old type
+  for this property must change. Lookup requests still use `PacanidoHashes`.
+- The `status` of a Pacanido batch result can be `error`, in addition to
+  `match` and `missing`.
+- `POST /videos/identify` returns `Strong` for more files. A match by
+  `SiteDateTitle` or `ReleaseName` is strong when site and release date agree,
+  and so do at least two significant title words or the full name of a credited
+  actor. Weaker agreement is `Probable`. A single matching title word now
+  returns a `videoId`, where the API used to return only the site. The change is
+  on the server and also affects earlier SDK versions.
+
 ## [0.30.0] - 2026-12-13
 
 ### Added
