@@ -329,10 +329,15 @@ func NewClient(apiKey string, opts ...Options) (*generated.PrdbClient, error) {
 		return nil, fmt.Errorf("prdb: building authentication provider: %w", err)
 	}
 
+	rootPath := strings.TrimRight(root.EscapedPath(), "/")
+
 	return buildClient(&apiKeyProvider{
-		apiKey:         apiKey,
-		validator:      validator,
-		pacanidoPrefix: strings.TrimRight(root.EscapedPath(), "/") + "/pacanido/v1/",
+		apiKey:    apiKey,
+		validator: validator,
+		pacanidoPrefixes: []string{
+			rootPath + "/pacanido/v1/",
+			rootPath + "/pacanido/profiles/net.prdb/v1/",
+		},
 	}, baseURL, options)
 }
 
@@ -549,14 +554,16 @@ func resolveBaseURL(baseURL string, requireHTTPS bool) (resolved string, root *u
 
 // apiKeyProvider binds both forms of the credential to the configured host.
 type apiKeyProvider struct {
-	apiKey         string
-	validator      *auth.AllowedHostsValidator
-	pacanidoPrefix string
+	apiKey           string
+	validator        *auth.AllowedHostsValidator
+	pacanidoPrefixes []string
 }
 
 func (p *apiKeyProvider) credential(uri *url.URL) (string, string) {
-	if strings.HasPrefix(uri.EscapedPath(), p.pacanidoPrefix) {
-		return "Authorization", "Bearer " + p.apiKey
+	for _, prefix := range p.pacanidoPrefixes {
+		if strings.HasPrefix(uri.EscapedPath(), prefix) {
+			return "Authorization", "Bearer " + p.apiKey
+		}
 	}
 	return APIKeyHeader, p.apiKey
 }

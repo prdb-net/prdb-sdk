@@ -169,9 +169,61 @@ func TestPacanidoRedirects(t *testing.T) {
 	}
 }
 
+func TestPacanidoProfileRoutes(t *testing.T) {
+	const profile = "/root/pacanido/profiles/net.prdb/v1/"
+	other := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) {
+		t.Error("cross-origin redirect was followed")
+	}))
+	defer other.Close()
+	var searches, health, redirected atomic.Int32
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		bearer, key := "Bearer test-key", ""
+		if r.URL.Path == "/root/health" {
+			bearer, key = "", "test-key"
+		}
+		if r.Header.Get("Authorization") != bearer || r.Header.Get(APIKeyHeader) != key {
+			t.Errorf("unexpected credentials for %s", r.URL.Path)
+		}
+		switch r.URL.Path {
+		case profile + "search":
+			searches.Add(1)
+			w.Header().Set("Content-Type", "application/json")
+			w.Write([]byte("{}"))
+		case "/root/health":
+			health.Add(1)
+			http.Redirect(w, r, profile+"capabilities", 307)
+		case profile + "capabilities":
+			redirected.Add(1)
+			http.Redirect(w, r, other.URL, 307)
+		default:
+			t.Errorf("unexpected path: %s", r.URL.Path)
+		}
+	}))
+	defer server.Close()
+	for _, transport := range []*http.Client{nil, server.Client()} {
+		client, err := NewClient("test-key", Options{BaseURL: server.URL + "/root", HTTPClient: transport})
+		if err != nil {
+			t.Fatal(err)
+		}
+		query, limit := "example", int32(1)
+		body := models.NewPacanidoSearch()
+		body.SetQuery(&query)
+		body.SetLimit(&limit)
+		if _, err := client.Pacanido().Profiles().NetPrdb().V1().Search().Post(context.Background(), body, nil); err != nil {
+			t.Fatal(err)
+		}
+		_, _ = client.Health().Get(context.Background(), nil)
+		if searches.Swap(0) != 1 || health.Swap(0) != 1 || redirected.Swap(0) != 1 {
+			t.Fatal("expected one search and one same-origin redirect")
+		}
+	}
+}
+
 func TestPacanidoHostAndPath(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.Header.Get("Authorization") != "" || (r.Header.Get(APIKeyHeader) == "test-key") != (r.URL.Path == "/pacanido/v10/") {
+		rest := r.URL.Path == "/pacanido/v10/" || r.URL.Path == "/pacanido/profiles/net.prdb/v10/" ||
+			r.URL.Path == "/pacanido/profiles/net.prdb.json"
+		if r.Header.Get("Authorization") != "" || (r.Header.Get(APIKeyHeader) == "test-key") != rest {
 			t.Error("unexpected credentials for raw URL")
 		}
 		w.Header().Set("Content-Type", "application/json")
@@ -184,7 +236,10 @@ func TestPacanidoHostAndPath(t *testing.T) {
 	}
 	for _, target := range []string{
 		server.URL + "/pacanido/v10/?next=/pacanido/v1/",
+		server.URL + "/pacanido/profiles/net.prdb/v10/",
+		server.URL + "/pacanido/profiles/net.prdb.json",
 		strings.Replace(server.URL, "127.0.0.1", "localhost", 1) + "/pacanido/v1/capabilities",
+		strings.Replace(server.URL, "127.0.0.1", "localhost", 1) + "/pacanido/profiles/net.prdb/v1/capabilities",
 	} {
 		if _, err := client.Pacanido().V1().Capabilities().WithUrl(target).Get(context.Background(), nil); err != nil {
 			t.Fatal(err)

@@ -82,6 +82,29 @@ it("reselects credentials on same-origin redirects and refuses an origin change"
 	await assert.rejects(client.pacanido.v1.capabilities.get(), CrossOriginRedirectError);
 });
 
+it("uses the bearer token on profile routes and reselects it on redirects", async () => {
+	const paths: string[] = [];
+	const client = createClient({
+		apiKey: "test-key", baseUrl,
+		customFetch: async (url, init) => {
+			const headers = new Headers(init.headers);
+			const path = new URL(url).pathname;
+			paths.push(path);
+			const rest = path === "/root/health";
+			assert.equal(headers.get("X-Api-Key"), rest ? "test-key" : null);
+			assert.equal(headers.get("Authorization"), rest ? null : "Bearer test-key");
+			if (rest) return Response.redirect(baseUrl + "/pacanido/profiles/net.prdb/v1/capabilities", 307);
+			if (path.endsWith("/capabilities")) return Response.redirect("https://other.example.test/", 307);
+			return Response.json({});
+		},
+	});
+	await client.pacanido.profiles.netPrdb.v1.search.post({ query: "example", limit: 1 });
+	await assert.rejects(client.health.get(), CrossOriginRedirectError);
+	assert.deepEqual(paths, [
+		"/root/pacanido/profiles/net.prdb/v1/search", "/root/health", "/root/pacanido/profiles/net.prdb/v1/capabilities",
+	]);
+});
+
 it("binds Pacanido credentials to the API host and path", async () => {
 	const client = createClient({
 		apiKey: "test-key", baseUrl,
@@ -94,5 +117,8 @@ it("binds Pacanido credentials to the API host and path", async () => {
 	});
 	const caps = client.pacanido.v1.capabilities;
 	await caps.withUrl(baseUrl + "/pacanido/v10/?next=/pacanido/v1/").get();
+	await caps.withUrl(baseUrl + "/pacanido/profiles/net.prdb/v10/").get();
+	await caps.withUrl(baseUrl + "/pacanido/profiles/net.prdb.json").get();
 	await caps.withUrl("https://other.example.test/root/pacanido/v1/capabilities").get();
+	await caps.withUrl("https://other.example.test/root/pacanido/profiles/net.prdb/v1/capabilities").get();
 });

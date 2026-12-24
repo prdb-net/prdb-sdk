@@ -19,8 +19,8 @@ read it here on GitHub and build the SDKs without installing a generator.
 
 Every endpoint except `GET /health` requires a PRDB API key. Pass the key to
 the client once. The SDK sends `Authorization: Bearer <key>` under
-`/pacanido/v1/` and `X-Api-Key` everywhere else. Sending both headers causes
-the API to reject the request.
+`/pacanido/v1/` and `/pacanido/profiles/net.prdb/v1/`, and `X-Api-Key`
+everywhere else. Sending both headers causes the API to reject the request.
 
 All four SDKs refuse redirects to another origin. They require an `https` base
 URL except on loopback (`localhost`, `127.0.0.1` or `::1`), where plain `http`
@@ -45,11 +45,24 @@ metadata such as a portrait or publication date can be absent. Unknown and
 ambiguous hashes both return HTTP 404.
 
 `POST /pacanido/v1/lookup/batch` accepts 1–50 items with distinct integer IDs
-from 0 to 99. Use each result's ID and `status` (`match` or `missing`) to find
-the matching document. The whole batch costs one request.
+from 0 to 99. Use each result's ID and `status` (`match`, `missing` or `error`)
+to find the matching document. The whole batch costs one request.
 
 Pass a preview path or portrait ID from the document to
 `GET /pacanido/v1/artwork/{id}` for JPEG, PNG or WebP bytes.
+
+`POST /pacanido/v1/catalog` browses a collection and `POST /pacanido/v1/search`
+searches one. Both return up to 100 records per page. For videos, you can filter
+by release date. Repeat the same collection, query and filters with each cursor.
+
+`POST /pacanido/v1/sync` keeps a local copy of a collection current. Omit the
+cursor for a snapshot and continue with `nextCursor` until you receive a
+`checkpoint`. Use the checkpoint to request later changes. Start again without a
+cursor after HTTP 410. `POST /pacanido/v1/video` fetches the complete document
+for an ID from the `hashIndex` collection.
+
+The same operations exist under `/pacanido/profiles/net.prdb/v1/`, for clients
+that use the [net.prdb profile](https://api.prdb.net/pacanido/profiles/net.prdb.json).
 
 ## Quickstart
 
