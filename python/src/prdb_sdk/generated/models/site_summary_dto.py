@@ -21,6 +21,8 @@ class SiteSummaryDto(AdditionalDataHolder, Parsable):
     account_handle: Optional[str] = None
     # When this site was created.
     created_at_utc: Optional[datetime.datetime] = None
+    # prdb's own editorial text about the site, as plain text; null when there is none.
+    description: Optional[str] = None
     # Unique identifier of the site.
     id: Optional[UUID] = None
     # Additional catalogue links. Provenance is intentionally not part of this contract.
@@ -69,6 +71,7 @@ class SiteSummaryDto(AdditionalDataHolder, Parsable):
         fields: dict[str, Callable[[Any], None]] = {
             "accountHandle": lambda n : setattr(self, 'account_handle', n.get_str_value()),
             "createdAtUtc": lambda n : setattr(self, 'created_at_utc', n.get_datetime_value()),
+            "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_uuid_value()),
             "links": lambda n : setattr(self, 'links', n.get_collection_of_object_values(SiteLinkDto)),
             "logoUrl": lambda n : setattr(self, 'logo_url', n.get_str_value()),
@@ -94,6 +97,7 @@ class SiteSummaryDto(AdditionalDataHolder, Parsable):
             raise TypeError("writer cannot be null.")
         writer.write_str_value("accountHandle", self.account_handle)
         writer.write_datetime_value("createdAtUtc", self.created_at_utc)
+        writer.write_str_value("description", self.description)
         writer.write_uuid_value("id", self.id)
         writer.write_collection_of_object_values("links", self.links)
         writer.write_str_value("logoUrl", self.logo_url)

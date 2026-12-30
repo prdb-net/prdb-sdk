@@ -26,6 +26,14 @@ namespace Prdb.Sdk.Generated.Models
         public DateTimeOffset? CreatedAtUtc { get; set; }
         /// <summary>The deletedAtUtc property</summary>
         public DateTimeOffset? DeletedAtUtc { get; set; }
+        /// <summary>prdb&apos;s own editorial text about the site, as plain text; null when there is none or the site is deleted.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
         /// <summary>Unique identifier of the site.</summary>
         public Guid? Id { get; set; }
         /// <summary>The isDeleted property</summary>
@@ -136,6 +144,7 @@ namespace Prdb.Sdk.Generated.Models
                 { "accountHandle", n => { AccountHandle = n.GetStringValue(); } },
                 { "createdAtUtc", n => { CreatedAtUtc = n.GetDateTimeOffsetValue(); } },
                 { "deletedAtUtc", n => { DeletedAtUtc = n.GetDateTimeOffsetValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "isDeleted", n => { IsDeleted = n.GetBoolValue(); } },
                 { "links", n => { Links = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.SiteChangeLinkDto>(global::Prdb.Sdk.Generated.Models.SiteChangeLinkDto.CreateFromDiscriminatorValue)?.AsList(); } },
@@ -162,6 +171,7 @@ namespace Prdb.Sdk.Generated.Models
             writer.WriteStringValue("accountHandle", AccountHandle);
             writer.WriteDateTimeOffsetValue("createdAtUtc", CreatedAtUtc);
             writer.WriteDateTimeOffsetValue("deletedAtUtc", DeletedAtUtc);
+            writer.WriteStringValue("description", Description);
             writer.WriteGuidValue("id", Id);
             writer.WriteBoolValue("isDeleted", IsDeleted);
             writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.SiteChangeLinkDto>("links", Links);

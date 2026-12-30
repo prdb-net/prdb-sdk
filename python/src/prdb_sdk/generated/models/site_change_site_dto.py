@@ -20,6 +20,8 @@ class SiteChangeSiteDto(AdditionalDataHolder, Parsable):
     created_at_utc: Optional[datetime.datetime] = None
     # The deletedAtUtc property
     deleted_at_utc: Optional[datetime.datetime] = None
+    # prdb's own editorial text about the site, as plain text; null when there is none or the site is deleted.
+    description: Optional[str] = None
     # Unique identifier of the site.
     id: Optional[UUID] = None
     # The isDeleted property
@@ -73,6 +75,7 @@ class SiteChangeSiteDto(AdditionalDataHolder, Parsable):
             "accountHandle": lambda n : setattr(self, 'account_handle', n.get_str_value()),
             "createdAtUtc": lambda n : setattr(self, 'created_at_utc', n.get_datetime_value()),
             "deletedAtUtc": lambda n : setattr(self, 'deleted_at_utc', n.get_datetime_value()),
+            "description": lambda n : setattr(self, 'description', n.get_str_value()),
             "id": lambda n : setattr(self, 'id', n.get_uuid_value()),
             "isDeleted": lambda n : setattr(self, 'is_deleted', n.get_bool_value()),
             "links": lambda n : setattr(self, 'links', n.get_collection_of_object_values(SiteChangeLinkDto)),
@@ -101,6 +104,7 @@ class SiteChangeSiteDto(AdditionalDataHolder, Parsable):
         writer.write_str_value("accountHandle", self.account_handle)
         writer.write_datetime_value("createdAtUtc", self.created_at_utc)
         writer.write_datetime_value("deletedAtUtc", self.deleted_at_utc)
+        writer.write_str_value("description", self.description)
         writer.write_uuid_value("id", self.id)
         writer.write_bool_value("isDeleted", self.is_deleted)
         writer.write_collection_of_object_values("links", self.links)
