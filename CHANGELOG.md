@@ -15,6 +15,15 @@ changed type is, whichever language it landed in.
 
 ## [Unreleased]
 
+## [0.32.0] - 2026-12-30
+
+### Added
+
+- Sites carry an optional `description`: prdb's own editorial text about the
+  site, as plain text of at most 4,000 characters. It is on the sites returned
+  by `GET /sites` and `GET /sites/changes`, and is null when there is no text
+  or, in the change feed, when the site is deleted.
+
 ## [0.31.0] - 2026-12-24
 
 ### Added
