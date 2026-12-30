@@ -4342,6 +4342,7 @@ export function deserializeIntoSiteChangeSiteDto(siteChangeSiteDto: Partial<Site
         "accountHandle": n => { siteChangeSiteDto.accountHandle = n.getStringValue(); },
         "createdAtUtc": n => { siteChangeSiteDto.createdAtUtc = n.getDateValue(); },
         "deletedAtUtc": n => { siteChangeSiteDto.deletedAtUtc = n.getDateValue(); },
+        "description": n => { siteChangeSiteDto.description = n.getStringValue(); },
         "id": n => { siteChangeSiteDto.id = n.getGuidValue(); },
         "isDeleted": n => { siteChangeSiteDto.isDeleted = n.getBooleanValue(); },
         "links": n => { siteChangeSiteDto.links = n.getCollectionOfObjectValues<SiteChangeLinkDto>(createSiteChangeLinkDtoFromDiscriminatorValue); },
@@ -4396,6 +4397,7 @@ export function deserializeIntoSiteSummaryDto(siteSummaryDto: Partial<SiteSummar
     return {
         "accountHandle": n => { siteSummaryDto.accountHandle = n.getStringValue(); },
         "createdAtUtc": n => { siteSummaryDto.createdAtUtc = n.getDateValue(); },
+        "description": n => { siteSummaryDto.description = n.getStringValue(); },
         "id": n => { siteSummaryDto.id = n.getGuidValue(); },
         "links": n => { siteSummaryDto.links = n.getCollectionOfObjectValues<SiteLinkDto>(createSiteLinkDtoFromDiscriminatorValue); },
         "logoUrl": n => { siteSummaryDto.logoUrl = n.getStringValue(); },
@@ -9828,6 +9830,7 @@ export function serializeSiteChangeSiteDto(writer: SerializationWriter, siteChan
     writer.writeStringValue("accountHandle", siteChangeSiteDto.accountHandle);
     writer.writeDateValue("createdAtUtc", siteChangeSiteDto.createdAtUtc);
     writer.writeDateValue("deletedAtUtc", siteChangeSiteDto.deletedAtUtc);
+    writer.writeStringValue("description", siteChangeSiteDto.description);
     writer.writeGuidValue("id", siteChangeSiteDto.id);
     writer.writeBooleanValue("isDeleted", siteChangeSiteDto.isDeleted);
     writer.writeCollectionOfObjectValues<SiteChangeLinkDto>("links", siteChangeSiteDto.links, serializeSiteChangeLinkDto);
@@ -9885,6 +9888,7 @@ export function serializeSiteSummaryDto(writer: SerializationWriter, siteSummary
     if (!siteSummaryDto || isSerializingDerivedType) { return; }
     writer.writeStringValue("accountHandle", siteSummaryDto.accountHandle);
     writer.writeDateValue("createdAtUtc", siteSummaryDto.createdAtUtc);
+    writer.writeStringValue("description", siteSummaryDto.description);
     writer.writeGuidValue("id", siteSummaryDto.id);
     writer.writeCollectionOfObjectValues<SiteLinkDto>("links", siteSummaryDto.links, serializeSiteLinkDto);
     writer.writeStringValue("logoUrl", siteSummaryDto.logoUrl);
@@ -10962,6 +10966,10 @@ export interface SiteChangeSiteDto extends AdditionalDataHolder, Parsable {
      */
     deletedAtUtc?: Date | null;
     /**
+     * prdb's own editorial text about the site, as plain text; null when there is none or the site is deleted.
+     */
+    description?: string | null;
+    /**
      * Unique identifier of the site.
      */
     id?: Guid | null;
@@ -11072,6 +11080,10 @@ export interface SiteSummaryDto extends AdditionalDataHolder, Parsable {
      * When this site was created.
      */
     createdAtUtc?: Date | null;
+    /**
+     * prdb's own editorial text about the site, as plain text; null when there is none.
+     */
+    description?: string | null;
     /**
      * Unique identifier of the site.
      */

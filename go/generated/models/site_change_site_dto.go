@@ -18,6 +18,8 @@ type SiteChangeSiteDto struct {
     createdAtUtc *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
     // The deletedAtUtc property
     deletedAtUtc *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time
+    // prdb's own editorial text about the site, as plain text; null when there is none or the site is deleted.
+    description *string
     // Unique identifier of the site.
     id *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID
     // The isDeleted property
@@ -79,6 +81,11 @@ func (m *SiteChangeSiteDto) GetCreatedAtUtc()(*i336074805fc853987abe6f7fe3ad97a6
 func (m *SiteChangeSiteDto) GetDeletedAtUtc()(*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time) {
     return m.deletedAtUtc
 }
+// GetDescription gets the description property value. prdb's own editorial text about the site, as plain text; null when there is none or the site is deleted.
+// returns a *string when successful
+func (m *SiteChangeSiteDto) GetDescription()(*string) {
+    return m.description
+}
 // GetFieldDeserializers the deserialization information for the current model
 // returns a map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error) when successful
 func (m *SiteChangeSiteDto) GetFieldDeserializers()(map[string]func(i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode)(error)) {
@@ -110,6 +117,16 @@ func (m *SiteChangeSiteDto) GetFieldDeserializers()(map[string]func(i878a80d2330
         }
         if val != nil {
             m.SetDeletedAtUtc(val)
+        }
+        return nil
+    }
+    res["description"] = func (n i878a80d2330e89d26896388a3f487eef27b0a0e6c010c493bf80be1452208f91.ParseNode) error {
+        val, err := n.GetStringValue()
+        if err != nil {
+            return err
+        }
+        if val != nil {
+            m.SetDescription(val)
         }
         return nil
     }
@@ -352,6 +369,12 @@ func (m *SiteChangeSiteDto) Serialize(writer i878a80d2330e89d26896388a3f487eef27
         }
     }
     {
+        err := writer.WriteStringValue("description", m.GetDescription())
+        if err != nil {
+            return err
+        }
+    }
+    {
         err := writer.WriteUUIDValue("id", m.GetId())
         if err != nil {
             return err
@@ -465,6 +488,10 @@ func (m *SiteChangeSiteDto) SetCreatedAtUtc(value *i336074805fc853987abe6f7fe3ad
 func (m *SiteChangeSiteDto) SetDeletedAtUtc(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)() {
     m.deletedAtUtc = value
 }
+// SetDescription sets the description property value. prdb's own editorial text about the site, as plain text; null when there is none or the site is deleted.
+func (m *SiteChangeSiteDto) SetDescription(value *string)() {
+    m.description = value
+}
 // SetId sets the id property value. Unique identifier of the site.
 func (m *SiteChangeSiteDto) SetId(value *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)() {
     m.id = value
@@ -527,6 +554,7 @@ type SiteChangeSiteDtoable interface {
     GetAccountHandle()(*string)
     GetCreatedAtUtc()(*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
     GetDeletedAtUtc()(*i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)
+    GetDescription()(*string)
     GetId()(*i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)
     GetIsDeleted()(*bool)
     GetLinks()([]SiteChangeLinkDtoable)
@@ -544,6 +572,7 @@ type SiteChangeSiteDtoable interface {
     SetAccountHandle(value *string)()
     SetCreatedAtUtc(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)()
     SetDeletedAtUtc(value *i336074805fc853987abe6f7fe3ad97a6a6f3077a16391fec744f671a015fbd7e.Time)()
+    SetDescription(value *string)()
     SetId(value *i561e97a8befe7661a44c8f54600992b4207a3a0cf6770e5559949bc276de2e22.UUID)()
     SetIsDeleted(value *bool)()
     SetLinks(value []SiteChangeLinkDtoable)()

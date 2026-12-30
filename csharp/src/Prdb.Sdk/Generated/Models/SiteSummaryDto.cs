@@ -25,6 +25,14 @@ namespace Prdb.Sdk.Generated.Models
         public IDictionary<string, object> AdditionalData { get; set; }
         /// <summary>When this site was created.</summary>
         public DateTimeOffset? CreatedAtUtc { get; set; }
+        /// <summary>prdb&apos;s own editorial text about the site, as plain text; null when there is none.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public string? Description { get; set; }
+#nullable restore
+#else
+        public string Description { get; set; }
+#endif
         /// <summary>Unique identifier of the site.</summary>
         public Guid? Id { get; set; }
         /// <summary>Additional catalogue links. Provenance is intentionally not part of this contract.</summary>
@@ -124,6 +132,7 @@ namespace Prdb.Sdk.Generated.Models
             {
                 { "accountHandle", n => { AccountHandle = n.GetStringValue(); } },
                 { "createdAtUtc", n => { CreatedAtUtc = n.GetDateTimeOffsetValue(); } },
+                { "description", n => { Description = n.GetStringValue(); } },
                 { "id", n => { Id = n.GetGuidValue(); } },
                 { "links", n => { Links = n.GetCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.SiteLinkDto>(global::Prdb.Sdk.Generated.Models.SiteLinkDto.CreateFromDiscriminatorValue)?.AsList(); } },
                 { "logoUrl", n => { LogoUrl = n.GetStringValue(); } },
@@ -147,6 +156,7 @@ namespace Prdb.Sdk.Generated.Models
             if(ReferenceEquals(writer, null)) throw new ArgumentNullException(nameof(writer));
             writer.WriteStringValue("accountHandle", AccountHandle);
             writer.WriteDateTimeOffsetValue("createdAtUtc", CreatedAtUtc);
+            writer.WriteStringValue("description", Description);
             writer.WriteGuidValue("id", Id);
             writer.WriteCollectionOfObjectValues<global::Prdb.Sdk.Generated.Models.SiteLinkDto>("links", Links);
             writer.WriteStringValue("logoUrl", LogoUrl);
